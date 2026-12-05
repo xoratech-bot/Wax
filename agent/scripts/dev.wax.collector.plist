@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: install-launchagent.sh fills in __REPO__ and __LOG__. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.wax.collector</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__REPO__/agent/scripts/run-collector.sh</string>
+  </array>
+  <!-- Every 8h. If the Mac is asleep at that time, launchd runs it once on wake. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>17</integer></dict>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>17</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>17</integer></dict>
+  </array>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__LOG__</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG__</string>
+</dict>
+</plist>

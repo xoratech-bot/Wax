@@ -1,0 +1,2516 @@
+/* Brand colors and typography shared across Wax pages. */
+:root {
+  color-scheme: light dark;
+  --navy: #0b1f3a;
+  --yellow: #f5c518;
+  --bg: #ffffff;
+  --fg: #0b1f3a;
+  --muted: #4a5a70;
+  --accent: var(--yellow);
+  --accent-hover: #ffd84a;
+  --accent-fg: var(--navy);
+  --line: rgba(11, 31, 58, 0.16);
+  --panel: rgba(255, 255, 255, 0.9);
+  --up: #15803d;
+  --down: #b91c1c;
+  --error: #b91c1c;
+  --grid: rgba(11, 31, 58, 0.05);
+  --bg-opacity: 0.32;
+  --font-brand: var(--font-outfit), system-ui, sans-serif;
+  /* Extra tones for the voice orb, around the brand navy and yellow. */
+  --orb-navy-deep: #071528;
+  --orb-navy-light: #1f4372;
+  --orb-steel: #4f73a0;
+  --orb-blue: #2f6fd6;
+  --orb-sky: #8fc1ff;
+  --orb-teal: #2f7a7d;
+  --orb-bronze: #5b3a1c;
+  --orb-ochre: #9c7d4a;
+  --orb-gold: #cbb47e;
+  --orb-rust: #a4471d;
+  --orb-grey-dark: #4b525c;
+  --orb-grey: #8a94a3;
+  --orb-grey-light: #c9d0da;
+  --hangup: #141414; /* black with a white ring, in both themes */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1f3a;
+    --fg: #ffffff;
+    --muted: #a9b6c8;
+    --line: rgba(255, 255, 255, 0.18);
+    --panel: rgba(255, 255, 255, 0.06);
+    --up: #4ade80;
+    --down: #f87171;
+    --error: #fca5a5;
+    --grid: rgba(255, 255, 255, 0.05);
+    --bg-opacity: 0.3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Yellow on white is too faint for a focus ring, so use navy in light mode. */
+@media (prefers-color-scheme: light) {
+  :focus-visible {
+    outline-color: var(--navy);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  line-height: 1;
+}
+
+p {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* Wordmark: lowercase "wax" with a detached triangular dot. */
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+/* Preserve the dot's position despite the wordmark's negative letter spacing. */
+.drop-i {
+  position: relative;
+  display: inline-block;
+  letter-spacing: 0;
+  margin-right: -0.03em;
+}
+
+.drop-i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.13em;
+  transform: translateX(-50%);
+  border-left: 0.085em solid transparent;
+  border-right: 0.085em solid transparent;
+  border-top: 0.13em solid var(--accent);
+}
+
+.slogan {
+  margin-top: 1rem;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.22em;
+}
+
+/* Background: ledger grid + drifting money diffs */
+.money-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  /* Keep the centre clear so the content stays readable. */
+  -webkit-mask-image: radial-gradient(
+    ellipse 46% 44% at 50% 50%,
+    transparent 0%,
+    transparent 70%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 46% 44% at 50% 50%,
+    transparent 0%,
+    transparent 70%,
+    #000 100%
+  );
+}
+
+.money-bg span {
+  position: absolute;
+  top: 0;
+  /* Keep long labels inside the viewport on narrow screens. */
+  left: min(var(--x), calc(100% - 9ch));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: calc(var(--size, 1) * 1rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.money-bg .up {
+  color: var(--up);
+}
+
+.money-bg .down {
+  color: var(--down);
+}
+
+@keyframes drift {
+  0% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: var(--bg-opacity);
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* Phones: the content fills the width, so keep numbers to the top and bottom bands,
+   and show fewer, smaller ones. */
+@media (max-width: 600px) {
+  .money-bg {
+    -webkit-mask-image: linear-gradient(#000 0%, transparent 14%, transparent 86%, #000 100%);
+    mask-image: linear-gradient(#000 0%, transparent 14%, transparent 86%, #000 100%);
+  }
+
+  .money-bg span:nth-child(even) {
+    display: none;
+  }
+
+  .money-bg span {
+    font-size: calc(var(--size, 1) * 0.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-bg span {
+    top: var(--y);
+    animation: none;
+    opacity: var(--bg-opacity);
+  }
+}
+
+/* Waitlist */
+.waitlist {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.waitlist-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.waitlist input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  /* Stronger than --line so the field edge meets 3:1 contrast. */
+  border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.waitlist input[type="email"]::placeholder {
+  color: var(--muted);
+}
+
+.waitlist button {
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.waitlist button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.waitlist button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.1rem 0 0;
+  /* --navy vanished on the dark background when checked. */
+  accent-color: var(--fg);
+}
+
+.error {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.waitlist-done {
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--up);
+}
+
+.waitlist-done:focus {
+  outline: none;
+}
+
+.app-link {
+  margin-top: 1.75rem;
+  padding: 0.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-link:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 480px) {
+  .waitlist-row {
+    flex-direction: column;
+  }
+}
+
+/* App (devnet dashboard) */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header .spacer {
+  flex: 1;
+}
+
+.wordmark-link {
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Wallet button: brand colours and a size that fits a 375px header. */
+.wallet-placeholder {
+  display: inline-block;
+  width: 9rem;
+  height: 40px;
+}
+
+.app-header .wallet-adapter-button {
+  height: 40px;
+  line-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.app-header .wallet-adapter-button-trigger:not([disabled]) {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.app-header .wallet-adapter-button-trigger:not([disabled]):hover {
+  background-color: var(--accent-hover);
+}
+
+.app-header .wallet-adapter-button-start-icon,
+.app-header .wallet-adapter-button-start-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 420px) {
+  .app-header {
+    padding-inline: 0.75rem;
+  }
+
+  .wordmark-link {
+    font-size: 1.3rem;
+  }
+}
+
+/* TR/EN switch, top right of the landing page */
+.lang-switch {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem;
+  background: var(--panel);
+}
+
+.lang-switch button {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  color: var(--fg);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ===== Dashboard (/app) =====
+   One idea: the diff is the hero. What you paid, minus the lowest price since, is what
+   comes back to you, written out like a receipt. Yellow only ever means that money. */
+
+.app {
+  --money: var(--navy);
+  --hatch-opacity: 0.85;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-brand);
+}
+
+@media (prefers-color-scheme: dark) {
+  .app {
+    --money: var(--yellow);
+    --hatch-opacity: 0.5;
+  }
+}
+
+/* The landing page's ledger grid, fading out under the hero. */
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+}
+
+.app > * {
+  position: relative;
+}
+
+.lang-switch.inline {
+  position: static;
+  padding: 0.15rem;
+}
+
+.lang-switch.inline button {
+  min-width: 2.4rem;
+  min-height: 2rem;
+  font-size: 0.78rem;
+}
+
+.dash {
+  display: block;
+  min-height: 0;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 1.25rem 5rem;
+  text-align: left;
+}
+
+/* Reset the landing page's paragraph style inside the dashboard (no added specificity). */
+:where(.dash) p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}
+
+/* Hero: the sum on the left, sign-in or wallet on the right */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.hero h1 {
+  margin: 0 0 1.5rem;
+  max-width: 16ch;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* The ledger */
+.ledger {
+  margin: 0;
+  max-width: 34rem;
+}
+
+.ledger dl {
+  margin: 0;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+}
+
+.ledger-row dt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Dotted leader between label and amount, like a printed receipt. */
+.ledger-row dt::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  margin-left: 0.25rem;
+  border-bottom: 2px dotted var(--line);
+  transform: translateY(0.35em);
+}
+
+.ledger-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.ledger-op {
+  margin-right: 0.3em;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ledger-total {
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--fg);
+}
+
+.ledger-total dt {
+  align-self: flex-end;
+  padding-bottom: 0.45em;
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.ledger-total dd {
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--money);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.1em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.14em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ledger-total dd {
+    text-decoration: none;
+  }
+}
+
+.ledger figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.ledger-usdc {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* The brand's dropped triangle */
+.tri {
+  display: inline-block;
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 0.32em solid transparent;
+  border-right: 0.32em solid transparent;
+  border-top: 0.48em solid var(--accent);
+}
+
+/* The one moment of motion: the triangle drops into the total. It drops again in a
+   purchase row that gets paid while the page is open (.tri-drop). */
+.ledger-total .tri,
+.tri-drop {
+  animation: tri-drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both;
+}
+
+@keyframes tri-drop {
+  from {
+    transform: translateY(-0.9em);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-total .tri,
+  .tri-drop {
+    animation: none;
+  }
+}
+
+/* Side box: sign-in or payout wallet */
+.side-box {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.side-box h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.side-box p + p {
+  margin-top: 0.5rem;
+}
+
+.side-box .error {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.signin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.signin input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.signin input::placeholder {
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn-small {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.link-button {
+  margin-top: 0.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--fg);
+}
+
+.wallet-addr {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--muted);
+}
+
+:where(.dash) .balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  margin-top: 1rem;
+}
+
+.balance b {
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-sol {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+}
+
+.side-notice {
+  margin-top: 1.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+}
+
+.side-notice p {
+  margin-bottom: 0.7rem;
+  font-size: 0.92rem;
+}
+
+.side-action {
+  margin-top: 1.1rem;
+}
+
+/* Two equal ways to a payout wallet: your own (Phantom/Solflare) or a new one (Pollar, §13). */
+.wallet-choices {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.wallet-choice {
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  border-radius: 12px;
+}
+
+.wallet-choice h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.wallet-choice p {
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.wallet-choice .side-action {
+  margin-top: 0;
+}
+
+/* The adapter wraps its button in an inline-block dropdown, which has to stretch too. */
+.wallet-choice .wallet-adapter-dropdown {
+  display: block;
+  width: 100%;
+}
+
+.wallet-choice .wallet-adapter-button,
+.wallet-choice-btn {
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+}
+
+.wallet-choice .side-pollar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0;
+}
+
+.wallet-choice .link-button {
+  margin-top: 0;
+}
+
+/* Which kind of wallet is connected, under its address. */
+.wallet-kind {
+  display: block;
+  width: fit-content;
+  margin: 0.4rem 0 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* The Pollar wallet's own actions (send, sign out), once it's the connected one. */
+.side-pollar {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+.side-pollar p {
+  margin-bottom: 0.7rem;
+  font-size: 0.92rem;
+}
+
+.side-pollar .side-pollar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0;
+}
+
+.side-pollar .link-button {
+  margin-top: 0;
+}
+
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
+  background: transparent;
+  color: var(--fg);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.side-action .wallet-adapter-button {
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-family: inherit;
+}
+
+.side-action .wallet-adapter-button:not([disabled]):hover {
+  background-color: var(--accent-hover);
+}
+
+/* The adapter's stylesheet sets a white focus ring, which vanishes on white panels. */
+.app .wallet-adapter-button:not([disabled]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .app .wallet-adapter-button:not([disabled]):focus-visible {
+    outline-color: var(--navy);
+  }
+}
+
+:where(.dash) .side-note {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* Kept in the DOM as a live region; takes no space until it has text. */
+:where(.dash) .side-note:empty {
+  margin: 0;
+}
+
+.side-account {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.side-account span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-account .link-button {
+  margin: 0;
+  flex: none;
+  font-size: 0.85rem;
+}
+
+/* Purchases: one ledger sheet, rows divided by rules */
+.purchases {
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.purchases > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.8rem;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--fg);
+}
+
+.row {
+  padding: 1.6rem 0 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.row-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.row-name {
+  min-width: 0;
+}
+
+.row-name h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.row-name h3 a {
+  color: var(--fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.row-name h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.row-rejected .row-name h3 a,
+.row-expired .row-name h3 a,
+.row-cancelled .row-name h3 a {
+  color: var(--muted);
+}
+
+:where(.dash) .row-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+
+.status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-active {
+  color: var(--fg);
+}
+
+.status-active::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.status-paid {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.status-paid::before {
+  background: var(--accent-fg);
+}
+
+.status-rejected::before {
+  background: var(--down);
+}
+
+/* Not final yet: dashed, like the progress note under it. */
+.status-confirming {
+  padding: 0.25rem 0.7rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: 999px;
+  color: var(--fg);
+}
+
+.status-confirming::before {
+  background: var(--accent);
+}
+
+:where(.dash) .row-note {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+:where(.dash) .row-progress {
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+/* Chart */
+.chart {
+  margin: 1.2rem 0 0;
+}
+
+.chart-plot {
+  position: relative;
+  height: 150px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.chart-plot svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.chart-future {
+  fill: var(--bg);
+  opacity: 0.6;
+}
+
+.chart-hatch {
+  fill: var(--accent);
+  opacity: var(--hatch-opacity);
+}
+
+.chart-paid {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.chart-drop {
+  fill: var(--accent);
+}
+
+.chart-now {
+  fill: var(--fg);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.chart-paid-label {
+  position: absolute;
+  left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.chart-axis-now {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* The row's own sum */
+.row-sum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+}
+
+.row-sum div {
+  min-width: 0;
+}
+
+.row-sum dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.row-sum dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-diff.has-diff dd {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--money);
+}
+
+.row-diff small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+:where(.dash) .row-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.row-links a {
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.row-links a:hover {
+  color: var(--fg);
+}
+
+/* Payout history: one receipt line per payout */
+.payouts {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.payouts > h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.payouts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--fg);
+}
+
+.payout-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.payout-date {
+  flex: none;
+  width: 4.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.payout-name {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.payout-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dotted leader to the amount, like the ledger above. */
+.payout-name::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  margin-left: 0.5rem;
+  border-bottom: 2px dotted var(--line);
+}
+
+.payout-amount {
+  font-weight: 700;
+  color: var(--money);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.payout-tx {
+  flex: none;
+  min-width: 3.5rem;
+  font-size: 0.85rem;
+  text-align: right;
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+a.payout-tx:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 560px) {
+  .payout-line {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+
+  .payout-date {
+    width: 100%;
+  }
+}
+
+/* Read by screen readers only (the payout announcement). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Nothing protected yet */
+.empty {
+  padding: 2rem 0 0;
+  border-top: 3px solid var(--fg);
+}
+
+:where(.dash) .empty-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+:where(.dash) .empty p + p {
+  margin-top: 0.4rem;
+  max-width: 38rem;
+}
+
+.empty .btn {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .row-sum {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row-diff {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .row-head {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .ledger-row dt {
+    white-space: normal;
+  }
+}
+
+/* App navigation (dashboard / pool) */
+.app-nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 0.75rem;
+}
+
+.app-nav a {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  color: var(--fg);
+}
+
+.app-nav a[aria-current="page"] {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-radius: 0;
+}
+
+@media (max-width: 560px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+
+  /* Nav gets its own row under the wordmark on phones. */
+  .app-nav {
+    order: 10;
+    flex-basis: 100%;
+    margin: 0.25rem 0 -0.25rem -0.7rem;
+  }
+}
+
+/* ===== Pool page (/pool) ===== */
+:where(.dash) .hero-lead {
+  max-width: 36rem;
+  margin: -0.5rem 0 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* A USDC total can be longer than a USD amount, so it runs a size smaller, and the amount
+   moves under its label when the two don't fit on one line. */
+.ledger-total-usdc {
+  flex-wrap: wrap;
+}
+
+.ledger-total-usdc dt {
+  flex: 1 0 auto;
+}
+
+.ledger-total-usdc dd {
+  margin-left: auto;
+  font-size: clamp(2.2rem, 6.5vw, 3.75rem);
+}
+
+:where(.dash) .usage-pct {
+  margin-top: 1.1rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+.meter {
+  height: 14px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 10% 100%;
+}
+
+/* Same yellow hatching as the dashboard chart: money set aside for payouts. */
+.meter span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 3px,
+    color-mix(in srgb, var(--accent) 45%, transparent) 3px 7px
+  );
+}
+
+.pool-section {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+
+.pool-section > h2 {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--fg);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+:where(.dash) .pool-note {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.pool-section > .pool-note:first-of-type {
+  margin: 0 0 0.5rem;
+}
+
+/* Rules: value first, then what it means */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.rules > div {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rules dt {
+  order: 2;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.rules dd {
+  display: contents;
+}
+
+.rules dd b {
+  order: 1;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rules dd span {
+  order: 3;
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Compact receipt (numbers, accounts) */
+.ledger-compact {
+  max-width: 40rem;
+}
+
+.ledger-compact .ledger-row {
+  padding: 0.45rem 0;
+  font-size: 1.02rem;
+}
+
+.ledger-compact dd a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--muted);
+}
+
+.ledger-compact dd a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Recent protections */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.policies {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.policies th {
+  padding: 0.5rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.policies td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.policies .num {
+  text-align: right;
+}
+
+.policies th:last-child,
+.policies td:last-child {
+  padding-right: 0;
+}
+
+.policies td.payout {
+  color: var(--money);
+  font-weight: 700;
+}
+
+.policies td a {
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.policies td a:hover {
+  color: var(--fg);
+}
+
+.policies .status {
+  padding: 0;
+}
+
+.policies .status-paid {
+  padding: 0.2rem 0.6rem;
+}
+
+.status-expired::before {
+  background: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rules {
+    grid-template-columns: 1fr;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  /* Keeps the payout column in view at 375px without scrolling the table. */
+  .policies {
+    font-size: 0.92rem;
+  }
+
+  .policies th,
+  .policies td {
+    padding-right: 0.6rem;
+  }
+}
+
+/* Guideline fixes: balanced headings, skip link, touch behaviour */
+.hero h1,
+.side-box h2,
+.purchases > h2,
+.pool-section > h2,
+.row-name h3 {
+  text-wrap: balance;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+a,
+button,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--yellow) 25%, transparent);
+}
+
+/* Pool page chart (docs/INTERFACES.md §11). The plot stretches with the page, so the
+   lines keep their width (vector-effect) and the labels and dots are HTML on top. */
+:where(.dash) .pool-lead {
+  margin: 0 0 1.25rem;
+  max-width: 62ch;
+}
+
+.rate-plot {
+  height: 180px;
+}
+
+.rate-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rate-line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rate-pool {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.rate-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.rate-axis-hi,
+.rate-axis-lo {
+  position: absolute;
+  left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-axis-hi {
+  top: 0.35rem;
+}
+
+.rate-axis-lo {
+  bottom: 0.35rem;
+}
+
+.rate-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rate-key::before {
+  content: "";
+  width: 1.4rem;
+  border-top: 2px solid var(--fg);
+}
+
+.rate-key-pool::before {
+  border-top: 2px dashed var(--muted);
+}
+
+.rate-key-posted::before {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+:where(.dash) .rate-summary {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* ===== Front page (/) =====
+   The page reads like the receipt Wax pays out: a heavy rule under each heading, ledger
+   lines with dotted leaders, figures on the right. Yellow only ever means money coming back. */
+
+.home-page {
+  --money: var(--navy);
+  --hatch-opacity: 0.85;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-brand);
+}
+
+@media (prefers-color-scheme: dark) {
+  .home-page {
+    --money: var(--yellow);
+    --hatch-opacity: 0.5;
+  }
+}
+
+/* Behind the hero: the ledger grid fading out downwards, and the drifting money diffs on the
+   right half only, around the receipt, so they never run behind the text. */
+.home-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.home-backdrop .money-bg {
+  position: absolute;
+  background-image: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 48%, #000 78%);
+  mask-image: linear-gradient(to right, transparent 48%, #000 78%);
+}
+
+@media (max-width: 860px) {
+  .home-backdrop .money-bg {
+    display: none;
+  }
+}
+
+/* Reset the old one-screen landing styles inside the front page (no added specificity). */
+:where(.home-page) p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+:where(.home-page) h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.home-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.home-header .wordmark-link {
+  font-size: 1.7rem;
+}
+
+.home-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+  font-size: 0.95rem;
+}
+
+.home-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home-nav a:hover {
+  color: var(--fg);
+}
+
+main.home {
+  display: block;
+  min-height: 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem clamp(3rem, 8vw, 5rem);
+  text-align: left;
+}
+
+/* Hero: the slogan and two ways in on the left, the receipt on the right */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  min-height: calc(100svh - 76px);
+  padding: clamp(1.5rem, 5vw, 3rem) 0 clamp(3rem, 8vw, 5rem);
+}
+
+.home-hero h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home-hero .home-lead {
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn.btn-quiet {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.btn.btn-quiet:hover:not(:disabled) {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+
+:where(.home-page) .home-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.home-note a {
+  color: var(--fg);
+}
+
+.home-receipt {
+  max-width: none;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Sections: a heavy rule under each heading, like the line above a receipt's total */
+.home-section {
+  padding-top: clamp(3.5rem, 9vw, 6.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.home-section > h2 {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 3px solid var(--fg);
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* How it works: a numbered sequence, then the 24-hour rule */
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.home-steps li {
+  counter-increment: step;
+}
+
+.home-steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The 24-hour rule: the chart, and why the rule exists beside it */
+.drop-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.drop-chart {
+  margin: 0;
+}
+
+.drop-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.drop-chart-price {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.drop-chart-paid {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.drop-chart-hatch {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: var(--hatch-opacity);
+}
+
+.drop-chart-bracket {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.drop-chart-axis {
+  stroke: var(--line);
+}
+
+.drop-chart-tri {
+  fill: var(--accent);
+}
+
+.drop-chart-label {
+  fill: var(--muted);
+  font-family: var(--font-brand);
+  font-size: 12px;
+}
+
+.drop-chart-strong {
+  fill: var(--fg);
+  font-weight: 700;
+}
+
+/* Demo video: 16:9, with a dashed frame until the video is in */
+.home-video {
+  position: relative;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.home-video iframe,
+.home-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.home-video-soon {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border: 2px dashed var(--line);
+  text-align: center;
+}
+
+/* Try it: one ledger line per thing to try */
+.home-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-lines li {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) auto;
+  gap: 0.35rem 2rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.home-lines) h3 {
+  margin: 0;
+}
+
+.home-lines a {
+  color: var(--fg);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.22em;
+}
+
+/* Numbers: two receipts, measured and live */
+.home-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.home-ledger {
+  margin: 0;
+}
+
+.home-ledger .ledger-row {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+}
+
+.home-ledger .ledger-row dt {
+  white-space: normal;
+}
+
+.home-ledger .ledger-row dd {
+  max-width: 50%;
+  text-align: right;
+  white-space: normal;
+}
+
+/* About section */
+.home-about {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+:where(.home-page) .home-program {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.home-program code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.home-program a {
+  color: var(--fg);
+}
+
+.home-team {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-team li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-team b {
+  color: var(--fg);
+}
+
+.home-team span {
+  color: var(--muted);
+}
+
+.home-join .waitlist {
+  margin-top: 1.5rem;
+}
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-brand);
+}
+
+.home-footer .wordmark {
+  font-size: 1.3rem;
+}
+
+:where(.home-footer) p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.home-footer-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.home-footer a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .home-hero,
+  .home-steps,
+  .drop-rule,
+  .home-numbers,
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-nav {
+    display: none;
+  }
+
+  .home-header .lang-switch {
+    margin-left: auto;
+  }
+
+  .home-lines li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ask Wax: one floating call button that expands into a call card. */
+.dash:has(.voice-fab) {
+  /* Room under the last row, so the button never covers its links. */
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+
+.voice-fab,
+.voice-card {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+
+.voice-fab {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--navy);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--navy) 35%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.voice-fab[hidden] { display: none; }
+.voice-fab:hover { background: var(--accent-hover); }
+.voice-fab:active { transform: scale(0.95); }
+.voice-fab svg { width: 24px; height: 24px; }
+
+/* The label as a tooltip, on hover and keyboard focus. Touch screens rely on the aria-label. */
+.voice-fab::after {
+  content: attr(aria-label);
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  top: 50%;
+  width: max-content;
+  max-width: min(18rem, 70vw);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.25rem, -50%);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.voice-fab:hover::after,
+.voice-fab:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: none) {
+  .voice-fab::after { display: none; }
+}
+
+.voice-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 20rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 1rem 3rem color-mix(in srgb, var(--navy) 30%, transparent);
+  font-family: var(--font-brand);
+  text-align: center;
+  transform-origin: bottom right;
+  animation: voice-card-in 0.22s ease-out;
+}
+
+@keyframes voice-card-in {
+  from { opacity: 0; transform: scale(0.2); }
+}
+
+.voice-card .wordmark { font-size: 1.15rem; }
+.voice-card p { margin: 0; }
+.voice-card [role="status"] { font-size: 1.1rem; font-weight: 600; }
+.voice-hint { font-size: 0.9rem; color: var(--muted); }
+.voice-time { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* The orb. Colours follow the call state: --orb-a dark base, --orb-b mid tone, --orb-c light
+   bands, --orb-d edge glints. The shader (Orb.tsx) and the CSS fallback both read them. */
+@property --orb-a { syntax: "<color>"; inherits: true; initial-value: #071528; }
+@property --orb-b { syntax: "<color>"; inherits: true; initial-value: #1f4372; }
+@property --orb-c { syntax: "<color>"; inherits: true; initial-value: #4f73a0; }
+@property --orb-d { syntax: "<color>"; inherits: true; initial-value: #2f7a7d; }
+
+.voice-card {
+  --orb-a: var(--orb-navy-deep);
+  --orb-b: var(--orb-navy-light);
+  --orb-c: var(--orb-steel);
+  --orb-d: var(--orb-teal);
+  transition: --orb-a 0.8s, --orb-b 0.8s, --orb-c 0.8s, --orb-d 0.8s;
+}
+
+.voice-card[data-state="listening"] {
+  --orb-a: var(--navy);
+  --orb-b: var(--orb-blue);
+  --orb-c: var(--orb-sky);
+  --orb-d: var(--orb-teal);
+}
+
+.voice-card[data-state="speaking"] {
+  --orb-a: var(--orb-bronze);
+  --orb-b: var(--orb-ochre);
+  --orb-c: var(--orb-gold);
+  --orb-d: var(--orb-rust);
+}
+
+.voice-card[data-state="error"],
+.voice-card[data-state="ended"] {
+  --orb-a: var(--orb-grey-dark);
+  --orb-b: var(--orb-grey);
+  --orb-c: var(--orb-grey-light);
+  --orb-d: var(--orb-grey);
+}
+
+.voice-stage {
+  position: relative;
+  margin: 1.75rem 0 2.25rem; /* room for the orb to grow 1.35x */
+}
+
+.voice-orb-scale {
+  width: 11rem;
+  aspect-ratio: 1;
+  transition: transform 0.08s linear;
+}
+
+.voice-orb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--orb-a);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--orb-a) 30%, transparent);
+}
+
+/* Two blurred gradient layers turning against each other: the slow colour drift. */
+.voice-orb-layer {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 30% 30%, var(--orb-c), transparent 30%),
+    radial-gradient(circle at 72% 58%, var(--orb-b), transparent 34%),
+    radial-gradient(circle at 38% 82%, var(--orb-c), transparent 26%);
+  filter: blur(10px);
+  animation: voice-orb-drift 14s linear infinite;
+}
+
+.voice-orb-layer-2 {
+  background:
+    radial-gradient(circle at 64% 24%, var(--orb-b), transparent 36%),
+    radial-gradient(circle at 24% 64%, var(--orb-a), transparent 40%),
+    radial-gradient(circle at 78% 80%, var(--orb-c), transparent 30%);
+  opacity: 0.85;
+  animation-duration: 21s;
+  animation-direction: reverse;
+}
+
+/* The shader canvas covers the CSS layers; they only show if WebGL fails. */
+.voice-orb-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.voice-orb-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.voice-orb:has(canvas) .voice-orb-layer { animation: none; }
+
+/* A fine grain on top, like film. */
+.voice-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+@keyframes voice-orb-drift {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.voice-card[data-state="error"] .voice-orb-layer,
+.voice-card[data-state="ended"] .voice-orb-layer {
+  animation-play-state: paused;
+}
+
+/* The hang-up button sits over the bottom of the orb, outside the scaled wrapper. */
+.voice-hangup {
+  position: absolute;
+  left: 50%;
+  bottom: -1.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--hangup);
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: background-color 0.15s;
+}
+
+.voice-hangup:hover { background: color-mix(in srgb, var(--hangup) 85%, #ffffff); }
+.voice-hangup svg { width: 22px; height: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-card { animation: none; }
+  .voice-orb-layer { animation: none; }
+  .voice-orb-scale { transition: none; }
+}
+
+/* Under 600px, the card is a bottom sheet. */
+@media (width < 600px) {
+  .voice-card {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    transform-origin: bottom center;
+  }
+}

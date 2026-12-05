@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wax</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <!-- Signed out: brand header, pitch and email-code sign-in -->
+    <section id="signed-out" hidden>
+      <header class="top">
+        <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">Wax</span></span>
+        <span class="tag">devnet</span>
+        <div class="lang-switch dark" role="group" data-t-aria="switchLabel">
+          <button type="button" data-lang="fr" lang="fr">FR</button>
+          <button type="button" data-lang="en" lang="en">EN</button>
+        </div>
+      </header>
+      <main>
+        <div class="hero">
+          <p class="slogan" data-t="slogan"></p>
+          <p class="intro" data-t="intro"></p>
+          <ol class="steps">
+            <li><span class="num">1</span><span data-t="steps.0"></span></li>
+            <li><span class="num">2</span><span data-t="steps.1"></span></li>
+            <li><span class="num">3</span><span data-t="steps.2"></span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <form id="email-form">
+            <label><span data-t="email"></span><input id="email" type="email" autocomplete="email" data-t-placeholder="emailPlaceholder" required /></label>
+            <button type="submit" class="primary" data-t="sendCode"></button>
+          </form>
+          <form id="code-form" hidden>
+            <p class="muted" id="sent-to"></p>
+            <label><span data-t="code"></span><input id="code" class="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required /></label>
+            <button type="submit" class="primary" data-t="signIn"></button>
+            <button type="button" id="back" class="link" data-t="changeEmail"></button>
+          </form>
+        </div>
+      </main>
+    </section>
+
+    <!-- Signed in: account header, three views, bottom tabs -->
+    <section id="signed-in" class="app" hidden>
+      <header class="top acct">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <div class="acct-text">
+          <span class="who" id="who"></span>
+          <button type="button" id="wallet-short" class="wallet-short">
+            <span id="wallet-short-text"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+          </button>
+        </div>
+        <span class="tag">devnet</span>
+      </header>
+
+      <div class="views">
+        <!-- Home -->
+        <div id="view-home" class="view">
+          <button type="button" id="wallet-banner" class="banner" hidden>
+            <span data-t="addWallet"></span><span aria-hidden="true">→</span>
+          </button>
+
+          <div class="balance">
+            <span class="balance-label" data-t="totalPaid"></span>
+            <span class="balance-amount"><span id="total-paid"></span> <small>USDC</small></span>
+            <span class="balance-sub" id="balance-sub"></span>
+          </div>
+
+          <div class="actions">
+            <a class="action" id="go-store" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+              <span data-t="actionStore"></span>
+            </a>
+            <a class="action" id="go-dashboard" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></svg>
+              <span data-t="actionDashboard"></span>
+            </a>
+            <a class="action" id="go-pool" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></svg>
+              <span data-t="actionPool"></span>
+            </a>
+          </div>
+
+          <div id="shadow" class="card shadow" hidden>
+            <p class="card-title" data-t="shadowTitle"></p>
+            <p class="product-line" id="shadow-product"></p>
+            <div class="two">
+              <label><span data-t="shadowPaid"></span><input id="shadow-paid" inputmode="decimal" autocomplete="off" data-t-placeholder="shadowPaidPlaceholder" required /></label>
+              <label><span data-t="shadowDate"></span><input id="shadow-date" type="date" required /></label>
+            </div>
+            <button type="button" id="shadow-save" class="primary" data-t="shadowSave"></button>
+            <p class="hint" data-t="shadowNote"></p>
+          </div>
+
+          <h2 data-t="requests"></h2>
+          <ul id="requests"></ul>
+        </div>
+
+        <!-- Payouts -->
+        <div id="view-payouts" class="view" hidden>
+          <h2 data-t="payouts"></h2>
+          <ul id="payouts"></ul>
+        </div>
+
+        <!-- Settings -->
+        <div id="view-settings" class="view" hidden>
+          <form id="wallet-form" class="card">
+            <div class="card-head">
+              <span class="card-title" data-t="wallet"></span>
+              <span id="wallet-chip" class="chip"></span>
+            </div>
+            <input id="wallet" class="mono" autocomplete="off" spellcheck="false" data-t-placeholder="walletPlaceholder" data-t-aria="wallet" required />
+            <p class="hint" data-t="walletHint"></p>
+            <button type="submit" class="primary" data-t="save"></button>
+          </form>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-t="language"></span>
+              <div class="lang-switch light" role="group" data-t-aria="switchLabel">
+                <button type="button" data-lang="fr" lang="fr">Français</button>
+                <button type="button" data-lang="en" lang="en">English</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-t="account"></span>
+            </div>
+            <p class="muted" id="settings-email"></p>
+            <button type="button" id="sign-out" class="danger" data-t="signOut"></button>
+          </div>
+
+          <p class="version">Wax · devnet · v<span id="version"></span></p>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Wax">
+        <button type="button" data-view="home" aria-current="page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7Z" /><path d="m9 12 2 2 4-4" /></svg>
+          <span data-t="tabHome"></span>
+        </button>
+        <button type="button" data-view="payouts">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2" /><circle cx="12" cy="12.5" r="2.5" /><path d="M6 10v5M18 10v5" /></svg>
+          <span data-t="tabPayouts"></span>
+        </button>
+        <button type="button" data-view="settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+          <span data-t="tabSettings"></span>
+        </button>
+      </nav>
+    </section>
+
+    <p id="msg" role="status" aria-live="polite"></p>
+    <script src="lib/i18n.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

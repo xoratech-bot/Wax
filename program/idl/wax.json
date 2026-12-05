@@ -1,0 +1,1491 @@
+{
+  "address": "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq",
+  "metadata": {
+    "name": "wax",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Wax: automatic price-drop refunds in USDC"
+  },
+  "instructions": [
+    {
+      "name": "claim",
+      "docs": [
+        "Pays the price difference for two attestations that show a lower price at least",
+        "the policy's gap apart. Only the agent or the policy's user can call it, so a",
+        "third party can't settle a policy on a worse pair than the one the user is owed.",
+        "The program can't see what the price did between the two attestations: the agent",
+        "closes stale attestations when a price recovers (docs/INTERFACES.md section 4)."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "claimer",
+          "docs": [
+            "The pool agent or the policy's user."
+          ],
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "policy",
+          "writable": true
+        },
+        {
+          "name": "attestation_a",
+          "docs": [
+            "The earlier attestation."
+          ]
+        },
+        {
+          "name": "attestation_b",
+          "docs": [
+            "The later attestation, at least the policy's gap after `attestation_a`."
+          ]
+        },
+        {
+          "name": "user_token",
+          "docs": [
+            "The policy user's USDC account. Create the ATA before calling claim."
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_attestation",
+      "docs": [
+        "Agent closes an attestation and gets the rent back: either one no active policy",
+        "needs any more, or a stale one after the price went back up."
+      ],
+      "discriminator": [
+        249,
+        84,
+        133,
+        23,
+        48,
+        175,
+        252,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "attestation",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "contribute",
+      "docs": [
+        "Adds USDC to the pool without minting shares (e.g. affiliate commissions).",
+        "This raises the value of existing LP shares. With no shares there's no one to",
+        "raise it for, and the next depositor's 1:1 shares would take it, so it's refused."
+      ],
+      "discriminator": [
+        82,
+        33,
+        68,
+        131,
+        32,
+        0,
+        205,
+        95
+      ],
+      "accounts": [
+        {
+          "name": "contributor",
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "contributor_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_policy",
+      "docs": [
+        "Creates a policy. The agent signs, using the price it observed at purchase time.",
+        "`user` only receives the payout and doesn't sign.",
+        "Prices are integer USD cents; one cent equals 10,000 micro-USDC."
+      ],
+      "discriminator": [
+        27,
+        81,
+        33,
+        27,
+        196,
+        103,
+        246,
+        53
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays rent for the policy account. Normally the agent itself."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "order_ref_hash"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "user",
+          "type": "pubkey"
+        },
+        {
+          "name": "product_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "order_ref_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "purchase_price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "LP deposit: mints shares at the current share price (1:1 for the first deposit)."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "depositor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "depositor_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "expire_policy",
+      "docs": [
+        "Closes out a policy whose window and claim grace period have passed, and",
+        "releases its exposure. Permissionless."
+      ],
+      "discriminator": [
+        149,
+        24,
+        43,
+        100,
+        240,
+        50,
+        39,
+        124
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_pool",
+      "docs": [
+        "One-time setup. Only the program's upgrade authority can call it."
+      ],
+      "discriminator": [
+        95,
+        180,
+        10,
+        172,
+        84,
+        174,
+        232,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "program",
+          "docs": [
+            "This program, to find its ProgramData account."
+          ],
+          "address": "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq"
+        },
+        {
+          "name": "program_data",
+          "docs": [
+            "Proves `admin` is the upgrade authority, so nobody can front-run the setup."
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "PoolParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "submit_attestation",
+      "docs": [
+        "Stores an agent-signed price observation on-chain."
+      ],
+      "discriminator": [
+        238,
+        220,
+        255,
+        105,
+        183,
+        211,
+        40,
+        83
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "attestation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "product_hash"
+              },
+              {
+                "kind": "arg",
+                "path": "observed_ts"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "product_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "observed_ts",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "update_pool",
+      "docs": [
+        "Admin updates the config (agent key, cap, windows, exposure ratio).",
+        "Existing policies keep the cap, expiry and attestation gap they were created with."
+      ],
+      "discriminator": [
+        239,
+        214,
+        170,
+        78,
+        36,
+        35,
+        30,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "PoolParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "LP withdrawal: burns shares for their USDC value, if the exposure limit still holds."
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LpPosition",
+      "discriminator": [
+        105,
+        241,
+        37,
+        200,
+        224,
+        2,
+        252,
+        90
+      ]
+    },
+    {
+      "name": "Policy",
+      "discriminator": [
+        222,
+        135,
+        7,
+        163,
+        235,
+        177,
+        33,
+        68
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "PriceAttestation",
+      "discriminator": [
+        14,
+        221,
+        251,
+        189,
+        238,
+        210,
+        139,
+        75
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AttestationSubmitted",
+      "discriminator": [
+        177,
+        213,
+        117,
+        225,
+        166,
+        11,
+        54,
+        218
+      ]
+    },
+    {
+      "name": "ClaimPaid",
+      "discriminator": [
+        212,
+        155,
+        88,
+        118,
+        128,
+        99,
+        132,
+        42
+      ]
+    },
+    {
+      "name": "PolicyCreated",
+      "discriminator": [
+        59,
+        189,
+        65,
+        121,
+        86,
+        157,
+        108,
+        10
+      ]
+    },
+    {
+      "name": "PolicyExpired",
+      "discriminator": [
+        165,
+        34,
+        27,
+        82,
+        79,
+        188,
+        9,
+        244
+      ]
+    },
+    {
+      "name": "PoolFunded",
+      "discriminator": [
+        164,
+        221,
+        242,
+        68,
+        164,
+        64,
+        24,
+        214
+      ]
+    },
+    {
+      "name": "PoolWithdrawn",
+      "discriminator": [
+        23,
+        62,
+        221,
+        23,
+        53,
+        222,
+        69,
+        207
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidParams",
+      "msg": "Invalid pool parameters"
+    },
+    {
+      "code": 6001,
+      "name": "NotUpgradeAuthority",
+      "msg": "Only the program's upgrade authority can initialize the pool"
+    },
+    {
+      "code": 6002,
+      "name": "BadMintDecimals",
+      "msg": "The USDC mint must have 6 decimals"
+    },
+    {
+      "code": 6003,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6004,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6005,
+      "name": "InsufficientShares",
+      "msg": "Not enough shares"
+    },
+    {
+      "code": 6006,
+      "name": "ZeroShares",
+      "msg": "Deposit too small to mint any shares"
+    },
+    {
+      "code": 6007,
+      "name": "PoolDepleted",
+      "msg": "Pool has shares but no reserves; deposits are closed"
+    },
+    {
+      "code": 6008,
+      "name": "ExposureLimit",
+      "msg": "Pool exposure limit would be exceeded"
+    },
+    {
+      "code": 6009,
+      "name": "UnauthorizedAgent",
+      "msg": "Signer is not the pool agent"
+    },
+    {
+      "code": 6010,
+      "name": "UnauthorizedClaimer",
+      "msg": "Only the agent or the policy's user can claim"
+    },
+    {
+      "code": 6011,
+      "name": "BadObservedTs",
+      "msg": "Attestation timestamp is too old or in the future"
+    },
+    {
+      "code": 6012,
+      "name": "PolicyNotActive",
+      "msg": "Policy is not active"
+    },
+    {
+      "code": 6013,
+      "name": "PolicyNotExpired",
+      "msg": "Policy can't be expired yet"
+    },
+    {
+      "code": 6014,
+      "name": "AttestationMismatch",
+      "msg": "Attestation does not match the policy's product or agent"
+    },
+    {
+      "code": 6015,
+      "name": "AttestationOutsideWindow",
+      "msg": "Attestation is outside the policy window"
+    },
+    {
+      "code": 6016,
+      "name": "AttestationGapTooShort",
+      "msg": "Attestations are not far enough apart"
+    },
+    {
+      "code": 6017,
+      "name": "NoPriceDrop",
+      "msg": "Price did not drop below the purchase price"
+    },
+    {
+      "code": 6018,
+      "name": "UnauthorizedAdmin",
+      "msg": "Signer is not the pool admin"
+    },
+    {
+      "code": 6019,
+      "name": "NoShares",
+      "msg": "Pool has no LP shares; contributions are closed"
+    },
+    {
+      "code": 6020,
+      "name": "DepositTooSmall",
+      "msg": "First deposit is below the minimum"
+    },
+    {
+      "code": 6021,
+      "name": "PoolNotEmpty",
+      "msg": "Pool has reserves but no shares"
+    }
+  ],
+  "types": [
+    {
+      "name": "AttestationSubmitted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attestation",
+            "type": "pubkey"
+          },
+          {
+            "name": "product_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "observed_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimPaid",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "policy",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestation_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestation_b",
+            "type": "pubkey"
+          },
+          {
+            "name": "attested_price",
+            "type": "u64"
+          },
+          {
+            "name": "payout_usdc",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpPosition",
+      "docs": [
+        "A liquidity provider's share of the pool."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Policy",
+      "docs": [
+        "One protected purchase."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "docs": [
+              "Wallet that gets paid. Not a signer: the agent creates the policy."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "product_hash",
+            "docs": [
+              "sha256(normalized product URL)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "order_ref_hash",
+            "docs": [
+              "sha256(store + \":\" + order_id)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "purchase_price",
+            "docs": [
+              "USD cents, as observed by the agent at purchase time."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cap_cents",
+            "docs": [
+              "Maximum payout, in USD cents."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "premium",
+            "docs": [
+              "Always 0 for now (no premiums)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "expiry_ts",
+            "type": "i64"
+          },
+          {
+            "name": "min_attestation_gap_secs",
+            "docs": [
+              "The 24h rule for this policy, copied from the pool at creation."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "PolicyStatus"
+              }
+            }
+          },
+          {
+            "name": "payout_usdc",
+            "docs": [
+              "Micro-USDC paid out (0 until paid)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PolicyCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "policy",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "product_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "order_ref_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "purchase_price",
+            "type": "u64"
+          },
+          {
+            "name": "cap_cents",
+            "type": "u64"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "expiry_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PolicyExpired",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "policy",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PolicyStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Paid"
+          },
+          {
+            "name": "Expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "docs": [
+        "The single price-protection pool: config plus accounting."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "docs": [
+              "Only key allowed to co-sign policies and submit price attestations."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "cap_cents",
+            "docs": [
+              "Maximum payout for a policy, in USD cents."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "proportional_cap_enabled",
+            "docs": [
+              "When enabled, each policy cap is min(cap_cents, 3% of its purchase price)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "policy_duration_secs",
+            "type": "i64"
+          },
+          {
+            "name": "min_attestation_gap_secs",
+            "docs": [
+              "Minimum time between the two attestations a claim needs (the 24h rule)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "claim_grace_secs",
+            "docs": [
+              "How long after expiry a policy can still be claimed before anyone may expire it."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "max_exposure_ratio_bps",
+            "docs": [
+              "outstanding_exposure must stay <= reserves * max_exposure_ratio_bps / 10_000."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "total_shares",
+            "type": "u64"
+          },
+          {
+            "name": "reserves",
+            "docs": [
+              "Micro-USDC owned by the pool, tracked here rather than read from the vault."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "outstanding_exposure",
+            "docs": [
+              "Sum of caps of active policies, micro-USDC."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_paid",
+            "type": "u64"
+          },
+          {
+            "name": "policy_count",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolFunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "docs": [
+              "0 for contributions."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reserves",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "cap_cents",
+            "type": "u64"
+          },
+          {
+            "name": "proportional_cap_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "policy_duration_secs",
+            "type": "i64"
+          },
+          {
+            "name": "min_attestation_gap_secs",
+            "type": "i64"
+          },
+          {
+            "name": "claim_grace_secs",
+            "type": "i64"
+          },
+          {
+            "name": "max_exposure_ratio_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "to",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "reserves",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceAttestation",
+      "docs": [
+        "A price observation signed by the agent."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "product_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "docs": [
+              "USD cents."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "observed_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

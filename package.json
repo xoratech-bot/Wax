@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test:db": "node scripts/test-db.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^16.16.0-beta.19"
+  }
+}

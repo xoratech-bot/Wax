@@ -1,0 +1,8 @@
+.anchor/
+target/
+node_modules/
+test-ledger/
+.yarn/
+# Program and wallet keypairs are secrets: keep them out of the repo.
+*-keypair.json
+keys/

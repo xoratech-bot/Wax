@@ -1,0 +1,430 @@
+/* Card layout ("yellow block"), layered on globals.css: a yellow hero, the sums as tiles,
+   every section a grid of rounded cards. Brand unchanged: navy, yellow, white, black, Outfit,
+   the dropped-dot wordmark. Yellow still only means money coming back. */
+
+/* No drifting money numbers or grid backdrop: they compete with the hero. */
+html .money-bg {
+  display: none;
+}
+
+html {
+  --tile: #f1f4f9;
+  --tile-2: #e6ebf3;
+  --radius: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --tile: rgba(255, 255, 255, 0.055);
+    --tile-2: rgba(255, 255, 255, 0.09);
+  }
+}
+
+html .home-backdrop,
+html .app::before {
+  display: none;
+}
+
+/* Landing hero: a yellow block, the receipt as a navy card inside it. */
+html .home-hero {
+  --fg: var(--navy);
+  --muted: rgba(11, 31, 58, 0.72);
+  min-height: 0;
+  margin-top: 0.75rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #ffdb4d 0%, transparent 60%),
+    var(--yellow);
+  color: var(--navy);
+}
+
+html .home-hero h1 {
+  color: var(--navy);
+  font-size: clamp(2.8rem, 6.6vw, 5rem);
+  letter-spacing: -0.045em;
+}
+
+html .home-hero .btn {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem;
+}
+
+html .home-hero .btn.btn-quiet {
+  background: transparent;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--navy);
+}
+
+html .home-hero :focus-visible {
+  outline-color: var(--navy);
+}
+
+html .home-receipt {
+  --fg: #fff;
+  --muted: #a9b6c8;
+  --line: rgba(255, 255, 255, 0.18);
+  --money: var(--yellow);
+  border: 0;
+  border-radius: 24px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 30px 60px -25px rgba(11, 31, 58, 0.6);
+}
+
+html .home-receipt .ledger-total dd {
+  margin-left: auto;
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  text-decoration: none;
+}
+
+/* The receipt is narrower inside the yellow block: when "Difference" and the total don't
+   fit on one line, the total moves under its label instead of running over it. */
+html .home-receipt .ledger-total {
+  flex-wrap: wrap;
+}
+
+html .home-receipt .ledger-total dt {
+  flex: 1 0 auto;
+}
+
+/* A bigger wordmark in the landing header. */
+html .home-header .wordmark-link {
+  font-size: 2.2rem;
+}
+
+/* Section headings: big, no rule, led by the dropped triangle. */
+html .home-section > h2,
+html .pool-section > h2,
+html .purchases > h2,
+html .payouts > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+html .home-section > h2::before,
+html .pool-section > h2::before,
+html .purchases > h2::before,
+html .payouts > h2::before {
+  content: "";
+  flex: none;
+  border-left: 0.28em solid transparent;
+  border-right: 0.28em solid transparent;
+  border-top: 0.42em solid var(--yellow);
+}
+
+/* Bento cards everywhere below the hero. */
+html .home-steps li,
+html .drop-rule,
+html .home-lines li,
+html .home-numbers > div,
+html .home-about > div,
+html .home-video,
+html .rules > div,
+html .table-wrap {
+  padding: 1.6rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+
+html .home-steps {
+  gap: 1rem;
+}
+
+html .home-steps li::before {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+
+html .drop-rule {
+  margin-top: 1rem;
+  padding: 2rem;
+}
+
+html .home-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+html .home-lines li {
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+html .home-lines a {
+  justify-self: start;
+  margin-top: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html .home-lines a {
+    background: var(--yellow);
+    color: var(--navy);
+  }
+}
+
+html .home-numbers,
+html .home-about {
+  gap: 1rem;
+}
+
+html .home-video-soon {
+  border: 0;
+  min-height: 0;
+  aspect-ratio: 21 / 9;
+  max-width: none;
+}
+
+/* Dashboard and pool: the sum as three tiles; the difference tile is yellow. */
+html .hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+html .hero-sum > .ledger {
+  max-width: none;
+}
+
+html .hero-sum > .ledger dl {
+  display: grid;
+  /* minmax(0, …): long English labels wrap instead of widening their column. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 0.75rem;
+}
+
+html .hero-sum > .ledger .ledger-row {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 1.2rem 1.3rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tile);
+  font-size: 1rem;
+}
+
+html .hero-sum > .ledger .ledger-row dt {
+  font-size: 0.9rem;
+  white-space: normal;
+}
+
+html .hero-sum > .ledger .ledger-row dt::after,
+html .hero-sum > .ledger .ledger-op {
+  display: none;
+}
+
+html .hero-sum > .ledger .ledger-row dd {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+html .hero-sum > .ledger .ledger-total {
+  --fg: var(--navy);
+  --muted: rgba(11, 31, 58, 0.7);
+  background: var(--yellow);
+}
+
+html .hero-sum > .ledger .ledger-total dt {
+  align-self: flex-start;
+  padding: 0;
+  color: var(--navy);
+}
+
+html .hero-sum > .ledger .ledger-total dd {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+html .hero-sum > .ledger .tri {
+  border-top-color: var(--navy);
+}
+
+html .hero-sum > .ledger figcaption {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+html .side-box {
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+  --fg: #fff;
+  --muted: #a9b6c8;
+  /* The navy card keeps its dark-mode tokens in light mode too. */
+  --line: rgba(255, 255, 255, 0.2);
+  --grid: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.06);
+  --error: #fca5a5;
+}
+
+html .side-box :focus-visible,
+html .side-box .wallet-adapter-button:not([disabled]):focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (prefers-color-scheme: dark) {
+  html .side-box {
+    background: var(--tile-2);
+  }
+}
+
+html .hero h1 {
+  max-width: none;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+}
+
+/* Purchases as rounded cards; the sum inside as small tiles. */
+html .rows {
+  display: grid;
+  gap: 1rem;
+  border-top: 0;
+}
+
+html .row {
+  padding: 1.6rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+
+html .chart-plot {
+  border-radius: 16px;
+}
+
+html .row-sum {
+  gap: 0.6rem;
+}
+
+html .row-sum > div {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: var(--tile-2);
+}
+
+html .row-diff.has-diff {
+  --money: var(--navy);
+  --muted: rgba(11, 31, 58, 0.72);
+  background: var(--yellow) !important;
+  color: var(--navy);
+}
+
+html .row-diff.has-diff dt {
+  color: var(--navy);
+}
+
+html .row-diff.has-diff .tri {
+  border-top-color: var(--navy);
+}
+
+html .status {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tile-2);
+}
+
+html .status-paid {
+  background: var(--yellow);
+}
+
+html .row-progress {
+  border-radius: 14px !important;
+}
+
+html .payouts ul {
+  padding: 0.4rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+
+html .payout-line:last-child {
+  border-bottom: 0;
+}
+
+html .rules {
+  gap: 1rem;
+}
+
+/* Each tile sizes its figure to its own width, so "227.63 USDC" always fits. */
+html .hero-sum > .ledger .ledger-row {
+  container-type: inline-size;
+}
+
+html .hero-sum > .ledger .ledger-total dd {
+  font-size: clamp(1.6rem, 19cqi, 2.7rem);
+}
+
+html .hero-sum > .ledger .ledger-total-usdc dd {
+  margin-left: 0;
+  font-size: clamp(1.3rem, 14cqi, 2.1rem);
+}
+
+html .hero-sum > .ledger .ledger-total-usdc {
+  overflow: hidden;
+}
+
+/* Narrow screens: one column, tiles stacked; the difference tile spans the row. */
+@media (max-width: 860px) {
+  html .home-lines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  html .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html .hero-sum > .ledger dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  html .hero-sum > .ledger .ledger-total {
+    grid-column: 1 / -1;
+  }
+
+  html .hero-sum > .ledger .ledger-row {
+    gap: 0.8rem;
+  }
+
+  html .hero-sum > .ledger .ledger-row:not(.ledger-total) dd {
+    font-size: 1.25rem;
+  }
+
+  html .home-hero {
+    padding: 1.75rem 1.4rem;
+    border-radius: 24px;
+  }
+
+  html .row {
+    padding: 1.2rem;
+  }
+}

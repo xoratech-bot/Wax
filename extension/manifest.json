@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Wax",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuFPvaEyqeyxXn6yj0mWizJzVmIaQMwZsKI/5M0fRVw2p4r7hw4mMwyIFHAPor0ol5dn9NfBDo/wKXyLHqeDY135phSTmnC2VB3zcpqIsftxI19MRS99Po145HFtbLiO14n+sEWN7+va1L2IuEI8TK5YvrF0GYP1Qw/mc6JbjgUE8H5snPeuXQR6wuXTc4tOSXKH89Ilsw3j1XEhOr3rZwBYINeWG3QAmYS3cWf1LZf6sUtb8sBod6j7Lwf5RagvESVqtbrLzxOTknNRgerLdxQi6mFn93U/HaOD6EQ+41JZD0EwU1IZlRZb7ecxgKIvMd2C2jfsoMy4Okj4BptkIKwIDAQAB",
+  "version": "0.1.0",
+  "description": "Protégez un achat : si son prix baisse en 30 jours, recevez la différence en USDC. Protect a purchase: if its price drops within 30 days, get the difference in USDC.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Wax",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://demo.wax.pages.dev/orders/*",
+        "https://demo.wax.pages.dev/orders/*",
+        "http://localhost:3001/orders/*"
+      ],
+      "js": ["lib/order.js", "lib/i18n.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": ["https://wax.pages.dev/*", "https://wax.pages.dev/*", "http://localhost:3000/*"]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2"],
+      "matches": ["https://demo.wax.pages.dev/*", "https://demo.wax.pages.dev/*", "http://localhost:3001/*"]
+    }
+  ],
+  "permissions": ["storage", "activeTab", "scripting", "alarms", "notifications"],
+  "host_permissions": ["http://127.0.0.1:8787/*"],
+  "minimum_chrome_version": "116"
+}

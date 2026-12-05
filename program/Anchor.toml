@@ -1,0 +1,29 @@
+[toolchain]
+anchor_version = "0.31.1"
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+wax = "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq"
+
+[programs.localnet]
+wax = "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+setup-devnet = "yarn run ts-node --transpile-only scripts/setup-devnet.ts"
+
+[test]
+# Deploy with the upgradeable loader so initialize_pool's upgrade-authority check can be tested.
+upgradeable = true
+startup_wait = 20000

@@ -1,0 +1,15 @@
+name: Anchor
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build and test Anchor program
+        run: bash program/scripts/docker.sh "yarn install && anchor build && anchor test"
