@@ -1,5 +1,5 @@
 export type Lang = 'fr' | 'en';
-export const LANGS: Lang[] = ['fr', 'en'];
+export const LANGS: Lang[] = ['en', 'fr'];
 export const LANG_COOKIE = 'lang';
 
 export function resolveLang(saved: string | undefined, accept: string): Lang {

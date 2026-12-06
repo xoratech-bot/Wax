@@ -2,7 +2,7 @@
 // Rendered on the server with a fixed seed, so it ships no client JS
 // and the markup is identical on every build.
 
-const CURRENCIES = ["$", "€", "£", "₺"];
+const CURRENCIES = ["$", "€", "£", "₦", "₵"];
 const COUNT = 28;
 
 function mulberry32(seed: number) {

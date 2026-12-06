@@ -863,3 +863,16 @@ html .app.pool-page .table-wrap {
     background: #161d2b;
   }
 }
+
+
+/* Lot 3d — the old ledger-grid layer was 640px tall: let the aurora cover the whole screen. */
+html .app:not(.pool-page)::before {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  max-height: none;
+}

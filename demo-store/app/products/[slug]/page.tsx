@@ -65,7 +65,7 @@ export default async function ProductPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <p className="crumbs">
         <Link href={withQuery('/', { aff })}>{t.products}</Link> /{' '}
-        <Link href={withQuery('/', { aff, kategori: product.category })}>{categoryName(lang, product.category)}</Link>
+        <Link href={withQuery('/', { aff, category: product.category })}>{categoryName(lang, product.category)}</Link>
       </p>
       <div className="product-layout">
         <div className="gallery">

@@ -37,7 +37,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderNo:
   const t = copy[lang];
   const name = productName(lang, order.product_slug, order.product_name);
   const returned = order.status === 'returned';
-  const date = new Date(order.created_at).toLocaleString(t.dateLocale, { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
+  const date = new Date(order.created_at).toLocaleString(t.dateLocale, { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' });
 
   return (
     <section

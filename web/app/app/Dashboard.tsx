@@ -25,7 +25,7 @@ const AskWax = dynamic(() => import("./AskWax"), { ssr: false });
 
 // Shown before sign-in, and while there's nothing protected yet: a ₺1.299 pair of
 // headphones that dropped to ₺1.149.
-const EXAMPLE = { paid: 18_000, lowest: 16_500 };
+const EXAMPLE = { paid: 50_000, lowest: 45_000 };
 
 export default function Dashboard({ initialLang, voiceEnabled }: { initialLang: Lang; voiceEnabled: boolean }) {
   const [lang, setLang] = useState<Lang>(initialLang);

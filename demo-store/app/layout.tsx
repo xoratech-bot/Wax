@@ -26,7 +26,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang} className={font.className}>
       <body>
-        <div className="demo-banner">
+         <div className="demo-banner">
+          <span className="demo-dot" aria-hidden="true" />
           {t.bannerA}
           <strong>{t.bannerStrong}</strong>
           {t.bannerB}

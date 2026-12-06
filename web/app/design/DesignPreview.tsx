@@ -186,7 +186,7 @@ export default function DesignPreview() {
   const x = text[lang];
   const t = dashCopy[lang];
   const items = sampleItems(lang);
-  const example = { paid: 18_000, lowest: 16_500 };
+  const example = { paid: 50_000, lowest: 45_000 };
 
   return (
     <div className="app" lang={lang}>
@@ -206,7 +206,7 @@ export default function DesignPreview() {
       </header>
 
       <main className="dash" id="main">
-        <h1>{x.title}</h1>
+              <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.1, margin: "1.5rem 0 0.75rem" }}>{x.title}</h1>
         <p className="muted" role="note">
           <strong>{x.notice}</strong>
         </p>
@@ -246,7 +246,7 @@ export default function DesignPreview() {
               {x.secondary}
             </button>
           </p>
-          <p style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+          <p style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
             {STATUSES.map((s) => (
               <span key={s} className={`status status-${s}`}>
                 {t.status[s]}

@@ -16,7 +16,7 @@ const matches = (p: Product, q: string, lang: Lang) =>
     (s) => fold(s, lang).includes(fold(q, lang)),
   );
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ aff?: string; kategori?: string; q?: string }> }) {
+export default async function Home({ searchParams }: { searchParams: Promise<{ aff?: string; category?: string; kategori?: string; q?: string }> }) {
   const sp = await searchParams;
   const lang: Lang = await getLang();
   const t = copy[lang];
@@ -24,7 +24,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ a
   const q = (sp.q ?? '').trim().slice(0, 60);
   const all = await db().listProducts();
   const categories = [...new Set(all.map((p) => p.category))];
-  const active = categories.includes(sp.kategori ?? '') ? sp.kategori! : null;
+  // `kategori` is the old name of the parameter: still accepted so old links keep working.
+  const wanted = sp.category ?? sp.kategori ?? '';
+  const active = categories.includes(wanted) ? wanted : null;
   const products = all.filter((p) => (!active || p.category === active) && (!q || matches(p, q, lang)));
   // The hero shows the biggest discount right now (the demo's price drop), or the first product.
   const featured = [...all].sort((a, b) => discountPercent(b.price, b.base_price) - discountPercent(a.price, a.base_price))[0];
@@ -37,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ a
           {t.allProducts}
         </Link>
         {categories.map((c) => (
-          <Link key={c} href={withQuery('/', { aff, kategori: c })} aria-current={c === active ? 'page' : undefined}>
+          <Link key={c} href={withQuery('/', { aff, category: c })} aria-current={c === active ? 'page' : undefined}>
             {categoryName(lang, c)}
           </Link>
         ))}
