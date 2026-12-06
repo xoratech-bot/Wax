@@ -23,60 +23,62 @@
   host.id = 'wax-root';
   const root = host.attachShadow({ mode: 'closed' });
   root.innerHTML = `
-    <style>
+       <style>
       :host { all: initial; }
       [hidden] { display: none !important; }
       .card {
         position: fixed; right: 20px; bottom: 20px; z-index: 2147483647; width: min(360px, calc(100vw - 32px));
-        background: radial-gradient(140% 120% at 0% 0%, #13305c 0%, #0b1f3a 60%); color: #fff;
-        border-radius: 18px; padding: 18px; box-sizing: border-box;
-        box-shadow: 0 18px 50px rgba(11, 31, 58, .45), 0 0 0 1px rgba(255, 255, 255, .06) inset;
-        font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased;
-        animation: in .35s cubic-bezier(.2, .9, .3, 1.2) both;
+        background: radial-gradient(120% 100% at 100% 0%, rgba(47, 107, 255, .38), transparent 60%), rgba(13, 17, 23, .88);
+        -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+        color: #fff; border-radius: 20px; padding: 18px; box-sizing: border-box;
+        box-shadow: 0 24px 60px rgba(13, 17, 23, .5), inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 0 1px rgba(255, 255, 255, .1);
+        font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased;
+        animation: in .4s cubic-bezier(.2, .9, .3, 1.2) both;
       }
       @keyframes in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
       @media (prefers-reduced-motion: reduce) { .card { animation: none; } .dot.active { animation: none !important; } }
       .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-      .wordmark { font-family: 'Wax Outfit', system-ui, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; line-height: 1; }
-      .drop-i { position: relative; display: inline-block; letter-spacing: 0; margin-right: -0.03em; }
-      .drop-i::after { content: ''; position: absolute; left: 50%; top: .13em; transform: translateX(-50%);
-        border-left: .085em solid transparent; border-right: .085em solid transparent; border-top: .13em solid #f5c518; }
-      .close { all: unset; cursor: pointer; color: #9fb0d0; font-size: 20px; line-height: 1; padding: 2px 6px; border-radius: 8px; }
+      .wordmark { display: inline-flex; align-items: flex-end; font-weight: 800; font-size: 22px; letter-spacing: -0.04em; line-height: 1; }
+      .wordmark-dot { display: inline-block; width: .2em; height: .2em; margin-left: .06em; border-radius: 50%; background: #25d0a0; }
+      .close { all: unset; cursor: pointer; color: #94a3b8; font-size: 20px; line-height: 1; padding: 2px 8px; border-radius: 8px; }
       .close:hover { color: #fff; background: rgba(255, 255, 255, .1); }
-      h2 { margin: 0 0 4px; font-family: 'Wax Outfit', system-ui, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
-      p { margin: 0 0 14px; color: #c3cee0; }
-      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 14px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .12); }
-      .facts div { background: #0f2649; padding: 9px 12px; display: grid; }
-      .facts span { font-size: 11px; color: #9fb0d0; text-transform: uppercase; letter-spacing: .05em; }
+      .close:focus-visible, .btn:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 2px; }
+      h2 { margin: 0 0 4px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+      p { margin: 0 0 14px; color: #cbd5e1; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 14px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, .14); }
+      .facts div { background: rgba(255, 255, 255, .07); padding: 9px 12px; display: grid; }
+      .facts span { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em; }
       .facts strong { font-size: 16px; }
-      .btn { all: unset; box-sizing: border-box; display: block; width: 100%; text-align: center; cursor: pointer;
-        background: #f5c518; color: #0b1f3a; font-weight: 800; font-size: 15px; border-radius: 12px; padding: 12px; transition: background .15s, transform .1s; }
-      .btn:hover:not([disabled]) { background: #ffd84a; }
+      .btn { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 44px; text-align: center; cursor: pointer;
+        background: #2f6bff; color: #fff; font-weight: 800; font-size: 15px; border-radius: 12px; padding: 12px;
+        box-shadow: 0 12px 24px -12px rgba(47, 107, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .25); transition: background .15s, transform .1s; }
+      .btn:hover:not([disabled]) { background: #2257e6; }
       .btn:active:not([disabled]) { transform: scale(.99); }
       .btn[disabled] { cursor: default; }
-      .btn.done { background: #4ade80; color: #06301a; }
-      .btn.failed { background: rgba(255, 255, 255, .12); color: #ffb4a8; }
+      .btn.done { background: #25d0a0; color: #0d1117; box-shadow: 0 12px 24px -12px rgba(37, 208, 160, .9), inset 0 1px 0 rgba(255, 255, 255, .4); }
+      .btn.failed { background: rgba(255, 255, 255, .12); color: #fecaca; box-shadow: none; }
       .track { list-style: none; margin: 14px 0 0; padding: 0; display: flex; align-items: flex-start; }
-      .track li { flex: 1; display: grid; justify-items: center; gap: 6px; font-size: 11px; color: #9fb0d0; text-align: center; position: relative; }
-      .track li + li::before { content: ''; position: absolute; top: 6px; right: 50%; width: 100%; height: 2px; background: rgba(255, 255, 255, .15); }
-      .track li.done + li::before, .track li.done + li.done::before { background: #f5c518; }
-      .dot { width: 14px; height: 14px; border-radius: 50%; background: #1d3a66; box-shadow: 0 0 0 3px #0b1f3a; position: relative; z-index: 1; }
-      .done .dot { background: #f5c518; }
+      .track li { flex: 1; display: grid; justify-items: center; gap: 6px; font-size: 11px; color: #94a3b8; text-align: center; position: relative; }
+      .track li + li::before { content: ''; position: absolute; top: 6px; right: 50%; width: 100%; height: 2px; background: rgba(255, 255, 255, .16); }
+      .track li.done + li::before, .track li.done + li.done::before { background: #25d0a0; }
+      .dot { width: 14px; height: 14px; border-radius: 50%; background: #334155; box-shadow: 0 0 0 3px rgba(13, 17, 23, .9); position: relative; z-index: 1; }
+      .done .dot { background: #25d0a0; }
       .done { color: #fff; }
-      .dot.active { background: #f5c518; animation: pulse 1.2s ease-in-out infinite; }
-      @keyframes pulse { 50% { box-shadow: 0 0 0 3px #0b1f3a, 0 0 0 7px rgba(245, 197, 24, .35); } }
-      .track.ok li .dot { background: #4ade80; }
-      .track.ok li + li::before { background: #4ade80; }
+      .dot.active { background: #7aa2ff; animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse { 50% { box-shadow: 0 0 0 3px rgba(13, 17, 23, .9), 0 0 0 7px rgba(122, 162, 255, .35); } }
+      .track.ok li .dot { background: #25d0a0; }
+      .track.ok li + li::before { background: #25d0a0; }
       .track.bad li:last-child .dot { background: #f87171; }
-      .status { margin-top: 12px; font-size: 13px; color: #dbe3f3; }
+      .status { margin-top: 12px; font-size: 13px; color: #e2e8f0; }
       .status:empty { display: none; }
-      .ok { color: #7ee2a8; font-weight: 600; }
-      .err { color: #ffb4a8; }
-      .small { font-size: 11.5px; color: #8496b8; margin-top: 12px; }
+      .ok { color: #5eead4; font-weight: 600; }
+      .err { color: #fecaca; }
+      .small { font-size: 11.5px; color: #94a3b8; margin-top: 12px; }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .card { background: #0d1117; } }
     </style>
     <div class="card" role="dialog">
       <div class="head">
-        <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">Wax</span></span>
+              <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">wax</span><i class="wordmark-dot" aria-hidden="true"></i></span>
         <button class="close">×</button>
       </div>
       <h2 data-t="cardTitle"></h2>

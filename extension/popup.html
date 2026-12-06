@@ -1,21 +1,20 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wax</title>
-    <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <!-- Signed out: brand header, pitch and email-code sign-in -->
     <section id="signed-out" hidden>
       <header class="top">
-        <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">Wax</span></span>
-        <span class="tag">devnet</span>
+        <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">wax</span><i class="wordmark-dot" aria-hidden="true"></i></span>
+        <span class="tag">Beta</span>
         <div class="lang-switch dark" role="group" data-t-aria="switchLabel">
-          <button type="button" data-lang="fr" lang="fr">FR</button>
           <button type="button" data-lang="en" lang="en">EN</button>
+          <button type="button" data-lang="fr" lang="fr">FR</button>
         </div>
       </header>
       <main>
@@ -66,7 +65,8 @@
 
           <div class="balance">
             <span class="balance-label" data-t="totalPaid"></span>
-            <span class="balance-amount"><span id="total-paid"></span> <small>USDC</small></span>
+            <span class="balance-amount"><span id="total-paid"></span> 
+            <p class="version">Wax · beta · v<span id="version"></span></p>
             <span class="balance-sub" id="balance-sub"></span>
           </div>
 
@@ -122,8 +122,8 @@
             <div class="card-head">
               <span class="card-title" data-t="language"></span>
               <div class="lang-switch light" role="group" data-t-aria="switchLabel">
-                <button type="button" data-lang="fr" lang="fr">Français</button>
                 <button type="button" data-lang="en" lang="en">English</button>
+                <button type="button" data-lang="fr" lang="fr">Français</button>
               </div>
             </div>
           </div>
