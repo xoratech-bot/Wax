@@ -50,13 +50,13 @@ export default async function PoolPage() {
     clearTimeout(timer);
   }
   return (
-    <div className="app" lang={lang}>
+    <div className="app pool-page" lang={lang}>
       <SkipLink lang={lang} />
       <header className="app-header">
         <Link href="/" className="wordmark-link" aria-label="Wax">
           <Wordmark />
         </Link>
-        <span className="badge">Devnet</span>
+        <span className="badge">Beta</span>
         <AppNav lang={lang} current="pool" />
         <div className="spacer" />
         <LangSwitch lang={lang} label={lang === "fr" ? "Langue" : "Language"} />
@@ -112,7 +112,7 @@ function Pool({
   ];
 
   const rules: [string, { label: string; body: string }][] = [
-    ["1¢ = 10,000 micro-USDC", t.rules.conversion],
+    ["1 USDC = $1", t.rules.conversion],
     [usdc(pool.capUsdc), t.rules.cap],
     [formatDuration(pool.policyDurationSecs, lang), t.rules.duration],
     [

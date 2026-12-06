@@ -1,0 +1,865 @@
+/* Wax · palette "Pacifique" — loaded LAST (after globals.css and blocks.css).
+   Frontend-only: it remaps the existing design tokens and overrides the old
+   "yellow block" look. No route, API call or amount format is touched.
+
+   Ink #0D1117 · Blue #2F6BFF · White #FFFFFF · Mint #25D0A0 · Slate #94A3B8
+   Blue = actions. Mint = money received. Never mint or slate as text on white. */
+
+:root {
+  /* Palette */
+  --ink: #0d1117;
+  --blue: #2f6bff;
+  --blue-hover: #2257e6;
+  --blue-light: #7aa2ff; /* focus ring and links on ink */
+  --mint: #25d0a0;
+  --slate: #94a3b8;
+  --slate-dark: #475569; /* secondary text on light */
+  --mist: #f4f6fa;
+  --rule: #e2e8f0;
+  --ink-2: #111827; /* raised surface on ink */
+
+  /* The old names now point at the new palette, so every existing rule follows. */
+  --navy: var(--ink);
+  --yellow: var(--mint);
+  --accent: var(--blue);
+  --accent-hover: var(--blue-hover);
+  --accent-fg: #ffffff;
+
+  /* Light theme (the application) */
+  --bg: #ffffff;
+  --fg: var(--ink);
+  --muted: var(--slate-dark);
+  --line: var(--rule);
+  --panel: rgba(255, 255, 255, 0.92);
+  --grid: rgba(13, 17, 23, 0.05);
+  --up: #15803d;
+  --down: #b91c1c;
+  --error: #b91c1c;
+  --tile: var(--mist);
+  --tile-2: var(--rule);
+
+  /* Shape */
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --font-brand: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--ink);
+    --fg: #ffffff;
+    --muted: var(--slate);
+    --line: rgba(255, 255, 255, 0.16);
+    --panel: rgba(255, 255, 255, 0.06);
+    --grid: rgba(255, 255, 255, 0.05);
+    --up: #4ade80;
+    --down: #f87171;
+    --error: #fca5a5;
+    --tile: rgba(255, 255, 255, 0.055);
+    --tile-2: rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* Type: system or Inter, 16px body, 1.6 line height. */
+body {
+  font-family: var(--font-brand);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Focus: a visible 2px blue ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :focus-visible {
+    outline-color: var(--blue-light);
+  }
+}
+
+/* Touch targets: 44px minimum for buttons and links used as buttons. */
+.btn,
+.lang-switch button,
+.waitlist button {
+  min-height: 44px;
+}
+
+/* ---------- Wordmark: lowercase "wax" + a mint dot (the falling price) ---------- */
+.wordmark {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+.wordmark-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: var(--mint);
+  vertical-align: baseline;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: var(--radius);
+}
+
+/* ---------- Money states: mint with ink text (9.6:1), never white on mint ---------- */
+html .status-paid {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+html .status-paid::before {
+  background: var(--ink);
+}
+
+/* Section headings: a mint dot instead of the old triangle. */
+html .home-section > h2::before,
+html .pool-section > h2::before,
+html .purchases > h2::before,
+html .payouts > h2::before {
+  width: 0.4em;
+  height: 0.4em;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+/* ---------- Landing (/): always on ink, whatever the system theme ---------- */
+html .home-page {
+  --bg: var(--ink);
+  --fg: #ffffff;
+  --muted: var(--slate);
+  --line: rgba(255, 255, 255, 0.16);
+  --panel: rgba(255, 255, 255, 0.06);
+  --grid: rgba(255, 255, 255, 0.05);
+  --tile: rgba(255, 255, 255, 0.055);
+  --tile-2: rgba(255, 255, 255, 0.09);
+  --up: #4ade80;
+  --down: #f87171;
+  --error: #fca5a5;
+  --money: var(--mint);
+  --hatch-opacity: 0.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* No white flash or white bands when the page is overscrolled. */
+body:has(.home-page) {
+  background: var(--ink);
+}
+
+html .home-page :focus-visible {
+  outline-color: var(--blue-light);
+}
+
+/* Hero: an ink block with a soft blue glow; blue is the only action colour. */
+html .home-hero {
+  --fg: #ffffff;
+  --muted: var(--slate);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(47, 107, 255, 0.35) 0%, transparent 60%),
+    var(--ink-2);
+  color: #ffffff;
+}
+
+html .home-hero h1 {
+  color: #ffffff;
+}
+
+html .home-hero .btn {
+  background: var(--blue);
+  color: #ffffff;
+  border-radius: var(--radius);
+}
+
+html .home-hero .btn:hover:not(:disabled) {
+  background: var(--blue-hover);
+}
+
+html .home-hero .btn.btn-quiet {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+html .home-hero .btn.btn-quiet:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html .home-hero :focus-visible {
+  outline-color: var(--blue-light);
+}
+
+/* The receipt card sits on the hero: ink, with a fine border to stay readable. */
+html .home-receipt {
+  --fg: #ffffff;
+  --muted: var(--slate);
+  --money: var(--mint);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--ink);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.7);
+}
+
+html .home-header .wordmark-link {
+  font-size: 2rem;
+}
+
+/* Link pills inside cards: blue with white text (the old light-mode rule used navy). */
+html .home-lines a {
+  background: var(--blue);
+  color: #ffffff;
+  border-radius: var(--radius);
+}
+
+html .home-lines a:hover {
+  background: var(--blue-hover);
+}
+
+/* ---------- Application (/app, /pool) ---------- */
+html .side-box :focus-visible,
+html .side-box .wallet-adapter-button:not([disabled]):focus-visible {
+  outline-color: var(--blue-light);
+}
+
+html .row,
+html .home-steps li,
+html .drop-rule,
+html .home-lines li,
+html .home-numbers > div,
+html .home-about > div,
+html .home-video,
+html .rules > div,
+html .table-wrap {
+  border-radius: var(--radius);
+}
+
+html .hero-sum > .ledger .ledger-row,
+html .side-box,
+html .payouts ul {
+  border-radius: var(--radius);
+}
+
+@media (max-width: 760px) {
+  html .home-hero {
+    border-radius: 20px;
+  }
+}
+
+/* Motion: honour the system setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================================================
+   Lot 3 — Application (/app) always light, pool (/pool) on ink,
+   status chips from the Wax brief.
+   ===================================================================== */
+
+/* /app: light, whatever the system theme. */
+html .app:not(.pool-page) {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: var(--ink);
+  --muted: var(--slate-dark);
+  --line: var(--rule);
+  --panel: rgba(255, 255, 255, 0.92);
+  --grid: rgba(13, 17, 23, 0.05);
+  --up: #15803d;
+  --down: #b91c1c;
+  --error: #b91c1c;
+  --tile: var(--mist);
+  --tile-2: var(--rule);
+  --money: var(--ink);
+  --hatch-opacity: 0.85;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+body:has(.app:not(.pool-page)) {
+  background: #ffffff;
+}
+
+html .app:not(.pool-page) .side-box {
+  background: var(--ink);
+}
+
+html .app:not(.pool-page) :focus-visible {
+  outline-color: var(--blue);
+}
+
+/* /pool: public page, on ink like the landing. */
+html .app.pool-page {
+  color-scheme: dark;
+  --bg: var(--ink);
+  --fg: #ffffff;
+  --muted: var(--slate);
+  --line: rgba(255, 255, 255, 0.16);
+  --panel: rgba(255, 255, 255, 0.06);
+  --grid: rgba(255, 255, 255, 0.05);
+  --up: #4ade80;
+  --down: #f87171;
+  --error: #fca5a5;
+  --tile: rgba(255, 255, 255, 0.055);
+  --tile-2: rgba(255, 255, 255, 0.09);
+  --money: var(--mint);
+  --hatch-opacity: 0.5;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+body:has(.app.pool-page) {
+  background: var(--ink);
+}
+
+html .app.pool-page :focus-visible {
+  outline-color: var(--blue-light);
+}
+
+/* Status chips: pastel pill + dark text, readable on white and on ink. */
+html .status {
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-weight: 600;
+}
+
+html .status::before {
+  background: currentColor;
+  box-shadow: none;
+}
+
+/* Protected: light blue, ink text */
+html .status-active {
+  background: #dbe6ff;
+  color: var(--ink);
+}
+
+html .status-active::before {
+  background: var(--blue);
+  box-shadow: none;
+}
+
+/* Price dropped, confirming: light amber, brown text */
+html .status-confirming {
+  background: #fdeccb;
+  color: #5b3a00;
+  border: 0;
+}
+
+html .status-confirming::before {
+  background: #b45309;
+}
+
+/* Paid back: light mint, ink text */
+html .status-paid {
+  background: #c9f4e7;
+  color: var(--ink);
+}
+
+html .status-paid::before {
+  background: #0f9d77;
+}
+
+/* Expired, not eligible, cancelled, checking: light grey, dark slate text */
+html .status-expired,
+html .status-rejected,
+html .status-cancelled,
+html .status-pending {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+html .status-rejected::before {
+  background: #475569;
+}
+
+
+/* =====================================================================
+   Lot 3b — Crystal glass cards on the landing (How it works + receipt)
+   ===================================================================== */
+
+html .home-page {
+  overflow-x: clip; /* the soft light blobs never create a sideways scroll */
+}
+
+/* Light behind the glass: blurred colour blobs, so there is something to refract. */
+html #how {
+  position: relative;
+  isolation: isolate;
+}
+
+html #how::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3rem -2rem;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 15% 30%, rgba(47, 107, 255, 0.45), transparent 70%),
+    radial-gradient(35% 45% at 85% 25%, rgba(37, 208, 160, 0.3), transparent 70%),
+    radial-gradient(40% 50% at 55% 90%, rgba(122, 162, 255, 0.28), transparent 70%);
+  filter: blur(30px);
+}
+
+html .home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+html .home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -8%;
+  bottom: -25%;
+  width: 55%;
+  height: 85%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(37, 208, 160, 0.34), transparent);
+  filter: blur(24px);
+}
+
+/* ---------- "How it works" step cards + the 24-hour rule card ---------- */
+html .home-steps li,
+html .drop-rule {
+  position: relative;
+  border: 0;
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.18) 50%, transparent 62%) 130% 0 / 260% 100%
+      no-repeat,
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.07));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-position 0.9s ease,
+    box-shadow 0.35s ease;
+}
+
+/* The crystal edge: a 1px gradient border, bright on the top-left, mint on the bottom-right. */
+html .home-steps li::after,
+html .drop-rule::after,
+html .home-hero .home-receipt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(37, 208, 160, 0.5)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@media (hover: hover) {
+  html .home-steps li:hover {
+    transform: translateY(-4px);
+    background-position:
+      -30% 0,
+      0 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 26px 50px -22px rgba(0, 0, 0, 0.75),
+      0 0 40px -12px rgba(47, 107, 255, 0.55);
+  }
+}
+
+/* Step number: a mint gem. */
+html .home-steps li::before {
+  background: linear-gradient(145deg, #7bf2d0, var(--mint) 55%, #13a67f);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 20px -6px rgba(37, 208, 160, 0.7);
+}
+
+/* ---------- Hero receipt: the same glass, with a slow light sweep ---------- */
+html .home-hero .home-receipt {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09));
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 30px 60px -25px rgba(0, 0, 0, 0.65),
+    0 0 60px -20px rgba(47, 107, 255, 0.55);
+}
+
+html .home-hero .home-receipt > * {
+  position: relative;
+  z-index: 1;
+}
+
+html .home-hero .home-receipt::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: rotate(18deg);
+  animation: wax-sheen 7s ease-in-out infinite;
+}
+
+@keyframes wax-sheen {
+  0%,
+  60% {
+    transform: translateX(0) rotate(18deg);
+  }
+  100% {
+    transform: translateX(420%) rotate(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .home-hero .home-receipt::before {
+    animation: none;
+    display: none;
+  }
+  html .home-steps li {
+    transition: none;
+  }
+}
+
+/* No backdrop-filter support: a solid dark card instead of a see-through one. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html .home-steps li,
+  html .drop-rule,
+  html .home-hero .home-receipt {
+    background: #161d2b;
+  }
+}
+
+
+/* =====================================================================
+   Lot 3c — "How it works" v2, glass dashboard, glass pool tiles
+   ===================================================================== */
+
+/* ---------- How it works v2 ---------- */
+
+/* Slowly drifting light behind the cards. */
+html #how::before {
+  animation: wax-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes wax-aurora {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+  }
+}
+
+/* A glowing timeline through the three step numbers, with a light pulse travelling along it. */
+html .home-steps {
+  position: relative;
+  isolation: isolate;
+}
+
+html .home-steps::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(3rem - 1px);
+  left: 3rem;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent) -140px 0 / 140px 100% no-repeat,
+    linear-gradient(90deg, var(--blue), var(--mint) 70%, transparent);
+  box-shadow: 0 0 16px rgba(37, 208, 160, 0.55);
+  animation: wax-pulse 5.5s linear infinite;
+}
+
+@keyframes wax-pulse {
+  from {
+    background-position:
+      -140px 0,
+      0 0;
+  }
+  to {
+    background-position:
+      calc(100% + 140px) 0,
+      0 0;
+  }
+}
+
+/* One column: the timeline turns vertical. */
+@media (max-width: 860px) {
+  html .home-steps::before {
+    top: 3rem;
+    bottom: 3rem;
+    left: calc(3rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background:
+      linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent) 0 -140px / 100% 140px no-repeat,
+      linear-gradient(180deg, var(--blue), var(--mint) 70%, transparent);
+    animation-name: wax-pulse-y;
+  }
+}
+
+@keyframes wax-pulse-y {
+  from {
+    background-position:
+      0 -140px,
+      0 0;
+  }
+  to {
+    background-position:
+      0 calc(100% + 140px),
+      0 0;
+  }
+}
+
+/* A spotlight that follows the pointer (set from Landing.tsx), on the surface and on the edge. */
+html .home-steps li {
+  background:
+    radial-gradient(260px circle at var(--mx, -500px) var(--my, -500px), rgba(255, 255, 255, 0.16), transparent 70%) 0 0 /
+      100% 100% no-repeat,
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.18) 50%, transparent 62%) 130% 0 / 260% 100%
+      no-repeat,
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.07));
+}
+
+@media (hover: hover) {
+  html .home-steps li:hover {
+    background-position:
+      0 0,
+      -30% 0,
+      0 0;
+  }
+}
+
+html .home-steps li::after {
+  background:
+    radial-gradient(180px circle at var(--mx, -500px) var(--my, -500px), rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.6),
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(255, 255, 255, 0.04) 62%,
+      rgba(37, 208, 160, 0.5)
+    );
+}
+
+html .home-steps li h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Cards rise into place as they enter the screen (Chrome and Edge; others just show them). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html .home-steps li,
+    html .drop-rule {
+      animation: wax-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    html .home-steps li:nth-child(2) {
+      animation-range: entry 8% entry 68%;
+    }
+    html .home-steps li:nth-child(3) {
+      animation-range: entry 16% entry 76%;
+    }
+  }
+}
+
+@keyframes wax-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html #how::before,
+  html .home-steps::before {
+    animation: none;
+  }
+}
+
+/* ---------- Gem tile: the "difference" result, on every page that has one ---------- */
+html .hero-sum > .ledger .ledger-total {
+  background: linear-gradient(145deg, #7bf2d0, var(--mint) 58%, #14ab83);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 16px 36px -16px rgba(37, 208, 160, 0.75);
+}
+
+html .row-diff.has-diff {
+  background: linear-gradient(145deg, #7bf2d0, var(--mint) 58%, #14ab83) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 12px 28px -14px rgba(37, 208, 160, 0.75);
+}
+
+/* ---------- Dashboard (/app): frosted glass over a pale aurora ---------- */
+html .app {
+  isolation: isolate;
+}
+
+html .app:not(.pool-page)::before {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-size: auto;
+  background:
+    radial-gradient(45% 40% at 8% 0%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(40% 40% at 96% 8%, rgba(37, 208, 160, 0.18), transparent 70%),
+    radial-gradient(50% 45% at 62% 100%, rgba(122, 162, 255, 0.14), transparent 70%),
+    #f6f8fc;
+}
+
+/* Purchase cards. */
+html .app:not(.pool-page) .row {
+  position: relative;
+  padding: 1.6rem;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.58));
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 14px 34px -16px rgba(13, 17, 23, 0.25),
+    0 2px 6px rgba(13, 17, 23, 0.04);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease;
+}
+
+html .app:not(.pool-page) .row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ffffff, rgba(47, 107, 255, 0.28) 42%, rgba(37, 208, 160, 0.5));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@media (hover: hover) {
+  html .app:not(.pool-page) .row:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 22px 44px -18px rgba(47, 107, 255, 0.35),
+      0 2px 6px rgba(13, 17, 23, 0.05);
+  }
+}
+
+html .app:not(.pool-page) .row-sum > div:not(.row-diff),
+html .app:not(.pool-page) .hero-sum > .ledger .ledger-row:not(.ledger-total) {
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(13, 17, 23, 0.05);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* The sign-in / wallet box: ink with a blue glow and a glass edge. */
+html .app:not(.pool-page) .side-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(47, 107, 255, 0.4), transparent 60%),
+    var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 24px 50px -24px rgba(13, 17, 23, 0.7);
+}
+
+/* ---------- Pool (/pool): dark glass tiles ---------- */
+html .app.pool-page .hero-sum > .ledger .ledger-row:not(.ledger-total),
+html .app.pool-page .rules > div,
+html .app.pool-page .table-wrap {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 14px 34px -18px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .app:not(.pool-page) .row {
+    transition: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html .app:not(.pool-page) .row {
+    background: #ffffff;
+  }
+  html .app.pool-page .rules > div,
+  html .app.pool-page .table-wrap {
+    background: #161d2b;
+  }
+}

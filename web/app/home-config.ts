@@ -5,5 +5,6 @@ export const DEMO_VIDEO_URL: string | null = "https://www.youtube-nocookie.com/e
 export const TESTER_COUNT: number | null = null;
 
 export const REPO_URL = "https://github.com/xoratech-bot/Wax";
-export const X_URL = "https://x.com/waxapp";
+/** Null hides the X link in the footer (set it once the Wax account is confirmed). */
+export const X_URL: string | null = null;;
 export const EXTENSION_URL = `${REPO_URL}/tree/main/extension#readme`;

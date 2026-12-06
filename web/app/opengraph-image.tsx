@@ -2,21 +2,21 @@
 // and the product's sum, in the brand colours. Built once at build time.
 import { ImageResponse } from "next/og";
 
-export const alt = "Wax: Le prix baisse ? Récupérez la différence.";
+export const alt = "Wax: Never overpay again. / Ne paie plus jamais trop cher.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const NAVY = "#0b1f3a";
-const YELLOW = "#f5c518";
-const MUTED = "#a9b6c8";
+const NAVY = "#0D1117";
+const YELLOW = "#25D0A0";
+const MUTED = "#94A3B8";
 
-const SLOGAN = "Le prix baisse ? Récupérez la différence.";
-const SUB = "Price dropped? Get the difference. USDC on Solana.";
+const SLOGAN = "Never overpay again.";
+const SUB = "Ne paie plus jamais trop cher.";
 const ROWS: [string, string][] = [
-  ["Prix payé", "129,99 $US"],
-  ["Prix le plus bas", "−114,99 $US"],
+  ["You paid", "$180.00"],
+  ["Lowest price", "−$165.00"],
 ];
-const TOTAL: [string, string] = ["Différence", "15,00 $US"];
+const TOTAL: [string, string] = ["Difference", "$15.00"];
 
 /** Outfit Bold, only the glyphs this image uses. Falls back to the default font offline. */
 async function outfit(text: string): Promise<ArrayBuffer | null> {
@@ -34,7 +34,7 @@ async function outfit(text: string): Promise<ArrayBuffer | null> {
 }
 
 export default async function Image() {
-  const text = ["Wax", SLOGAN, SUB, ...ROWS.flat(), ...TOTAL].join("");
+  const text = ["wax", SLOGAN, SUB, ...ROWS.flat(), ...TOTAL].join("");
   const font = await outfit(text);
   const options = font
     ? {
@@ -63,7 +63,12 @@ export default async function Image() {
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "flex-end", fontSize: 128, letterSpacing: -4, lineHeight: 1 }}>
-            <span>Wax</span>
+            <span style={{ display: "flex", alignItems: "flex-end" }}>
+              <span>wax</span>
+              <span
+                style={{ width: 22, height: 22, borderRadius: 11, background: YELLOW, marginLeft: 8, marginBottom: 14 }}
+              />
+            </span>
           </div>
           <div
             style={{

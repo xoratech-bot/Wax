@@ -18,12 +18,13 @@ export const formatUsdCents = (cents: number, lang: Lang) =>
     currencyDisplay: "narrowSymbol",
   });
 
-/** micro-USDC → a USDC amount formatted in French or English. */
+/** micro-USDC → a localized dollar amount ($5.00 / 5,00 $): 1 USDC is worth 1 US dollar. */
 export const formatUsdc = (micro: number, lang: Lang) =>
-  `${(micro / 1e6).toLocaleString(LOCALE[lang], {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} USDC`;
+  (micro / 1e6).toLocaleString(LOCALE[lang], {
+    style: "currency",
+    currency: "USD",
+    currencyDisplay: "narrowSymbol",
+  });
 
 /** The USD price drop converted to micro-USDC, up to the policy cap. */
 export const estimatePayout = (dropUsdCents: number, capUsdc: number, centsPerUsdc = CENTS_PER_USDC) =>

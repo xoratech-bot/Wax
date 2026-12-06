@@ -10,9 +10,9 @@ export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const pages = {
   fr: {
     home: {
-      title: "Wax – Récupérez la différence quand le prix baisse",
+      title: "Wax – Ne paie plus jamais trop cher",
       description:
-        "Protégez vos achats pendant 30 jours. Si le prix baisse, Wax vous verse la différence en USDC sur Solana.",
+        "Achète en ligne comme d’habitude. Si le prix baisse dans les 30 jours, Wax te rend la différence, jusqu’à 5 $.",
     },
     app: {
       title: "Tableau de bord — Wax",
@@ -26,9 +26,9 @@ const pages = {
   },
   en: {
     home: {
-      title: "Wax – Get Paid When Prices Drop After You Buy",
+      title: "Wax – Never overpay again",
       description:
-        "Protect a purchase for 30 days. If the price drops, Wax pays you the difference in USDC on Solana.",
+        "Buy online as usual. If the price drops within 30 days, Wax pays you back the difference, up to $5.",
     },
     app: {
       title: "Dashboard — Wax",
@@ -51,7 +51,7 @@ const PREVIEW_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Wax: Le prix baisse ? Récupérez la différence.",
+  alt: "Wax: Never overpay again. / Ne paie plus jamais trop cher.",
 };
 
 /** Title, description and link-preview text for one page. */

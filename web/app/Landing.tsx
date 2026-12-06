@@ -18,9 +18,10 @@ export type PoolStats = {
   totalPaid: number; // micro-USDC
 };
 
-const LANGS: Lang[] = ["fr", "en"];
+const LANGS: Lang[] = ["en", "fr"];
 
-const EXAMPLE = { paid: 12_999, lowest: 11_499 };
+// A $180.00 phone that drops to $165.00: a $15.00 gap, paid back up to the $5.00 cap.
+const EXAMPLE = { paid: 18_000, lowest: 16_500 };
 
 /**
  * The front page (wax.pages.dev), the first thing visitors see. It reads like the receipt
@@ -43,8 +44,20 @@ export default function Landing({
     document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
   }
 
-  const diff = EXAMPLE.paid - EXAMPLE.lowest;
-  const payout = Math.min(diff * 10_000, DEFAULT_CAP_USDC);
+    // A light that follows the pointer over each step card (read by brand.css as --mx / --my).
+  function spotlight(e: React.PointerEvent<HTMLLIElement>) {
+    const card = e.currentTarget;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }
+  function clearSpotlight(e: React.PointerEvent<HTMLLIElement>) {
+    e.currentTarget.style.removeProperty("--mx");
+    e.currentTarget.style.removeProperty("--my");
+  }
+
+  const wax = EXAMPLE.paid - EXAMPLE.lowest;
+  const payoutCents = Math.min(wax, DEFAULT_CAP_USDC / 10_000);
 
   const tryIt = [
     { ...t.tryIt.demo, href: DEMO_STORE_URL, external: true },
@@ -110,11 +123,11 @@ export default function Landing({
                   {t.hero.receipt.diff}
                   <span className="tri" aria-hidden="true" />
                 </dt>
-                <dd>{formatUsdCents(diff, lang)}</dd>
+                <dd>{formatUsdCents(wax, lang)}</dd>
               </div>
             </dl>
             <figcaption>
-              <span className="ledger-usdc">{t.hero.receipt.usdc(formatUsdc(payout, lang))}</span>
+              <span className="ledger-usdc">{t.hero.receipt.back(formatUsdCents(payoutCents, lang))}</span>
               <span>{t.hero.receipt.caption}</span>
             </figcaption>
           </figure>
@@ -124,7 +137,7 @@ export default function Landing({
           <h2 id="how-title">{t.how.title}</h2>
           <ol className="home-steps">
             {t.how.steps.map((s) => (
-              <li key={s.title}>
+                            <li key={s.title} onPointerMove={spotlight} onPointerLeave={clearSpotlight}>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
               </li>
@@ -261,9 +274,11 @@ export default function Landing({
         <Wordmark />
         <p>{t.footer.made}</p>
         <nav className="home-footer-links">
-          <a href={X_URL} target="_blank" rel="noreferrer">
-            X @waxapp
-          </a>
+            {X_URL && (
+            <a href={X_URL} target="_blank" rel="noreferrer">
+              X
+            </a>
+          )}
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             {t.footer.code}
           </a>
