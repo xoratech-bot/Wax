@@ -2,7 +2,7 @@ import { API_URL } from './config.js';
 import { createApi, ApiError } from './lib/api.js';
 import { isSolanaAddress } from './lib/wallet.js';
 import { readProduct, shadowStoreFor, toUsdCents } from './lib/product.js';
-import { DASHBOARD_URL, explorerTx, formatUsdc, productLabel } from './lib/payouts.js';
+import { DASHBOARD_URL, explorerTx, productLabel } from './lib/payouts.js';
 
 const { KEY: LANG_KEY, STRINGS, pickLang, formatUsdCents } = globalThis.WaxI18n; // lib/i18n.js
 
@@ -20,6 +20,8 @@ const POOL_URL = 'https://wax.pages.dev/pool';
 let lang = 'fr';
 let t = STRINGS.fr;
 const money = (cents) => formatUsdCents(cents, lang);
+// micro-USDC → dollars, rounded down to the cent so a refund is never overstated (1 USDC = $1).
+const usdc = (micro) => formatUsdCents(Math.floor(micro / 1e4), lang);
 // What the last load fetched, so switching language repaints without fetching again.
 const state = { session: null, wallet: null, requests: [], claims: [], shadow: null };
 
@@ -149,7 +151,7 @@ async function load() {
   paint();
 }
 
-/** A readable name from a product URL: ".../aurora-anc-headphones" → "aurora anc kablosuz kulaklik". */
+/** A readable name from a product URL: ".../aurora-anc-headphones" → "aurora anc headphones". */
 function nameFromUrl(url) {
   const slug = decodeURIComponent(new URL(url).pathname.split('/').pop() ?? '');
   return slug.replace(/\.html?$/, '').replace(/-p-\d+$/, '').replace(/-/g, ' ');
@@ -196,7 +198,7 @@ function paint() {
 
   // Home: total refunded, counts, quick links.
   const total = state.claims.reduce((sum, c) => sum + c.amountUsdc, 0);
-  $('total-paid').textContent = formatUsdc(total, lang);
+  $('total-paid').textContent = usdc(total);
   const active = state.requests.filter((r) => r.status === 'accepted' && !paidByPolicy.has(r.policy_id)).length;
   const checking = state.requests.filter((r) => r.status === 'pending').length;
   $('balance-sub').textContent = t.balanceSub(active, checking);
@@ -223,7 +225,7 @@ function paint() {
       : state.requests.map((r) => {
           const li = el('li', 'req');
           const paid = r.policy_id ? paidByPolicy.get(r.policy_id) : null;
-          const pill = el('span', `pill ${paid ? 'paid' : r.status}`, paid ? `${t.status.paid} · ${formatUsdc(paid.amountUsdc, lang)} USDC` : (t.status[r.status] ?? r.status));
+          const pill = el('span', `pill ${paid ? 'paid' : r.status}`, paid ? `${t.status.paid} · ${usdc(paid.amountUsdc)}` : (t.status[r.status] ?? r.status));
           const meta = el('span', 'meta', `${money(r.claimed_price)} · ${new Date(r.created_at).toLocaleDateString(t.locale)}`);
           li.append(el('span', 'name', nameFromUrl(r.product_url)), pill, meta);
           return li;
@@ -239,7 +241,7 @@ function paint() {
           const drop = c.purchasePrice != null && c.paidOnPrice != null ? c.purchasePrice - c.paidOnPrice : null;
           const meta = el('span', 'meta', [drop > 0 ? t.dropped(money(drop)) : null, new Date(c.createdAt).toLocaleDateString(t.locale)].filter(Boolean).join(' · '));
           if (c.txSignature) meta.append(' · ', link(explorerTx(c.txSignature), t.viewTx));
-          li.append(el('span', 'coin', '$'), el('span', 'name', productLabel(c) ?? t.product), el('span', 'amount', `+${formatUsdc(c.amountUsdc, lang)} USDC`), meta);
+          li.append(el('span', 'coin', '$'), el('span', 'name', productLabel(c) ?? t.product), el('span', 'amount', `+${usdc(c.amountUsdc)}`), meta);
           return li;
         })),
   );

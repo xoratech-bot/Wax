@@ -23,8 +23,8 @@ import { useExtensionHandoff } from "./useExtensionHandoff";
 const LANGS: Lang[] = ["fr", "en"];
 const AskWax = dynamic(() => import("./AskWax"), { ssr: false });
 
-// Shown before sign-in, and while there's nothing protected yet: a ₺1.299 pair of
-// headphones that dropped to ₺1.149.
+// Shown before sign-in, and while there's nothing protected yet: a $500 item
+// that dropped to $450.
 const EXAMPLE = { paid: 50_000, lowest: 45_000 };
 
 export default function Dashboard({ initialLang, voiceEnabled }: { initialLang: Lang; voiceEnabled: boolean }) {

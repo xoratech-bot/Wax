@@ -13,10 +13,10 @@ const MUTED = "#94A3B8";
 const SLOGAN = "Never overpay again.";
 const SUB = "Ne paie plus jamais trop cher.";
 const ROWS: [string, string][] = [
-  ["You paid", "$180.00"],
-  ["Lowest price", "−$165.00"],
+  ["You paid", "$200.00"],
+  ["Lowest price", "−$190.00"],
 ];
-const TOTAL: [string, string] = ["Difference", "$15.00"];
+const TOTAL: [string, string] = ["Difference", "$10.00"];
 
 /** Outfit Bold, only the glyphs this image uses. Falls back to the default font offline. */
 async function outfit(text: string): Promise<ArrayBuffer | null> {

@@ -876,3 +876,24 @@ html .app:not(.pool-page)::before {
   min-height: 100%;
   max-height: none;
 }
+
+
+/* Lot 6 — reduced transparency: solid cards instead of glass (also lighter on entry-level phones). */
+@media (prefers-reduced-transparency: reduce) {
+  html .home-steps li,
+  html .drop-rule,
+  html .home-hero .home-receipt,
+  html .app.pool-page .rules > div,
+  html .app.pool-page .table-wrap {
+    background: #161d2b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html .app:not(.pool-page) .row,
+  html .app:not(.pool-page) .row-sum > div:not(.row-diff),
+  html .app:not(.pool-page) .hero-sum > .ledger .ledger-row:not(.ledger-total) {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

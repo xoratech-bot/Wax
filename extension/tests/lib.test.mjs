@@ -290,7 +290,7 @@ test('i18n: saved choice first, then page or browser language, else French', () 
 });
 
 test('i18n: USD cents format in French and English', () => {
-  assert.equal(i18n.formatUsdCents(8900, 'fr'), '89,00 $US');
+  assert.equal(i18n.formatUsdCents(8900, 'fr'), '89,00\u00a0$');
   assert.equal(i18n.formatUsdCents(8900, 'en'), '$89.00');
   assert.equal(i18n.formatMoney(2400, 'USD', 'en'), '$24.00');
   assert.throws(() => i18n.formatMoney(2400, 'EUR', 'en'), /Unsupported currency/);
@@ -330,7 +330,7 @@ test('payout notification text in French and English', () => {
   const claim = { amountUsdc: 1854166, purchasePrice: 129900, paidOnPrice: 121000, title: 'Everyday Backpack', productUrl: null };
   assert.deepEqual(payoutMessage(claim, i18n.STRINGS.fr, 'fr', i18n.formatUsdCents), {
     title: '💸 1,85 USDC versés',
-    message: 'Le prix de Everyday Backpack a baissé de 89,00 $US. La différence a été envoyée à votre portefeuille.',
+    message: 'Le prix de Everyday Backpack a baissé de 89,00\u00a0$. La différence a été envoyée à ton portefeuille.',
   });
   assert.deepEqual(payoutMessage(claim, i18n.STRINGS.en, 'en', i18n.formatUsdCents), {
     title: "💸 You've been paid 1.85 USDC",

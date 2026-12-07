@@ -20,8 +20,8 @@ export type PoolStats = {
 
 const LANGS: Lang[] = ["en", "fr"];
 
-// A $180.00 phone that drops to $165.00: a $15.00 gap, paid back up to the $5.00 cap.
-const EXAMPLE = { paid: 18_000, lowest: 16_500 };
+// A $200.00 phone that drops to $190.00: a $10.00 gap, paid back up to the $5.00 cap.
+const EXAMPLE = { paid: 20_000, lowest: 19_000 };
 
 /**
  * The front page (wax.pages.dev), the first thing visitors see. It reads like the receipt

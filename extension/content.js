@@ -16,14 +16,12 @@
   // phase: idle | sending | pending | accepted | rejected | error
   const state = { phase: 'idle', reason: null, error: null, errorText: null };
 
-  loadBrandFont();
-
   // ---- UI (shadow DOM so the store's CSS can't touch it) ----
   const host = document.createElement('div');
   host.id = 'wax-root';
   const root = host.attachShadow({ mode: 'closed' });
   root.innerHTML = `
-       <style>
+    <style>
       :host { all: initial; }
       [hidden] { display: none !important; }
       .card {
@@ -78,7 +76,7 @@
     </style>
     <div class="card" role="dialog">
       <div class="head">
-              <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">wax</span><i class="wordmark-dot" aria-hidden="true"></i></span>
+        <span class="wordmark" role="img" aria-label="Wax" translate="no"><span aria-hidden="true">wax</span><i class="wordmark-dot" aria-hidden="true"></i></span>
         <button class="close">×</button>
       </div>
       <h2 data-t="cardTitle"></h2>
@@ -194,21 +192,4 @@
     }
     set('error', { error: res.error, errorText: res.error === 'bad_input' ? res.body?.message : null });
   });
-
-  /** The bold brand font for the wordmark and title (fonts/, listed in web_accessible_resources). */
-  function loadBrandFont() {
-    try {
-      const faces = [
-        ['outfit-latin.woff2', 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'],
-        ['outfit-latin-ext.woff2', 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF'],
-      ];
-      for (const [file, unicodeRange] of faces) {
-        const face = new FontFace('Wax Outfit', `url(${chrome.runtime.getURL('fonts/' + file)})`, { weight: '700', unicodeRange });
-        document.fonts.add(face);
-        face.load().catch(() => {});
-      }
-    } catch {
-      // falls back to the system font
-    }
-  }
 })();
