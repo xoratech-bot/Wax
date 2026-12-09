@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/wax.json`.
  */
 export type Wax = {
-  "address": "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq",
+  "address": "Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu",
   "metadata": {
     "name": "wax",
     "version": "0.1.0",
@@ -493,7 +493,7 @@ export type Wax = {
           "docs": [
             "This program, to find its ProgramData account."
           ],
-          "address": "HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq"
+          "address": "Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu"
         },
         {
           "name": "programData",

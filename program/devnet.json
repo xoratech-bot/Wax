@@ -1,0 +1,12 @@
+{
+  "cluster": "devnet",
+  "programId": "Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu",
+  "pool": "4L4e9swh1PZTnWHpcigmPXHcFeAFAqhUNfTp3PRkCTfg",
+  "vault": "Hxg1ymCp3XGHYgPvL7woFGok2GEjW4NzHofKRa9yYDzz",
+  "usdcMint": "AcgtaU53dr867cEUpVP6DkKEY7jGbKQREB7JScmjaPNN",
+  "admin": "3ggQ9B2egfgvMuu4mDg7opYeVc91sjSYfDRxyrabC17B",
+  "agent": "3ggQ9B2egfgvMuu4mDg7opYeVc91sjSYfDRxyrabC17B",
+  "capCents": 500,
+  "proportionalCapEnabled": false,
+  "maxExposureRatioBps": 5000
+}
