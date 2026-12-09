@@ -102,5 +102,5 @@ Unchanged: see `docs/INTERFACES.md`. The frontend reads money as integers and fo
 - The status "Checking" is grey on the web but amber in the extension popup: pick one.
 - Extension notification titles still say "USDC" (`extension/background.js` and a test): switch to dollars?
 - Extension `manifest.json` lists the demo and site URLs twice (harmless), and its description still mentions USDC.
-- Deploy the Wax program under its own id and set `NEXT_PUBLIC_PROGRAM_ID` (without it `/pool` stays in its error state).
+- Use Solana Devnet and set `NEXT_PUBLIC_PROGRAM_ID` to `Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu`.
 - Pages from the first brief that were not built (section 2) need a go-ahead.

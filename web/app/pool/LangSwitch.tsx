@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { LANG_COOKIE, type Lang } from "../i18n-copy";
 
-const LANGS: Lang[] = ["fr", "en"];
+const LANGS: Lang[] = ["en", "fr"];
 
 /** FR/EN switch for server-rendered pages: saves the cookie and re-renders on the server. */
 export default function LangSwitch({ lang, label }: { lang: Lang; label: string }) {

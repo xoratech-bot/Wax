@@ -18,6 +18,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: copy[lang].outOfStock }, { status: 404 });
   }
 
-  // 303: the browser follows with a GET to the confirmation page.
-  return NextResponse.redirect(new URL(`/orders/${order.order_no}`, req.url), 303);
+    // 303: the browser follows with a GET to the confirmation page. The address is relative on
+  // purpose: behind a phone or a proxy, the server's own host name (0.0.0.0) is not reachable.
+  return new NextResponse(null, { status: 303, headers: { Location: `/orders/${order.order_no}` } });
 }

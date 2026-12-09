@@ -2,7 +2,7 @@
 
 ## English
 
-Wax is a price-protection prototype. A price agent checks a purchase, records the observed price on Solana, and can pay a USD-denominated difference in USDC when a qualifying price drop is confirmed by two attestations. The program has not been deployed.
+Wax is a price-protection prototype. A price agent checks a purchase, records the observed price on Solana, and can pay a USD-denominated difference in USDC when a qualifying price drop is confirmed by two attestations. The program is deployed on Solana Devnet; it is not deployed on Mainnet.
 
 ### Current implementation status
 
@@ -42,7 +42,7 @@ Running Anchor integration tests requires a working local Solana validator. Do n
 
 ## Français
 
-Wax est un prototype de protection contre les baisses de prix. Un agent vérifie un achat, enregistre le prix observé sur Solana et peut verser en USDC la différence exprimée en USD lorsqu'une baisse admissible est confirmée par deux attestations. Le programme et sa nouvelle IDL ne sont pas déployés.
+Wax est un prototype de protection contre les baisses de prix. Un agent vérifie un achat, enregistre le prix observé sur Solana et peut verser en USDC la différence exprimée en USD lorsqu'une baisse admissible est confirmée par deux attestations. Le programme est déployé sur Solana Devnet ; il ne l'est pas sur Mainnet.
 
 ### État actuel de l'implémentation
 

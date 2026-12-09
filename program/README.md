@@ -4,7 +4,7 @@
 
 Wax's Anchor program (Anchor 0.31.1). The contract shared with the agent, web app, and extension is documented in [`docs/INTERFACES.md`](../docs/INTERFACES.md). The client IDL is [`idl/wax.json`](idl/wax.json), with TypeScript types in [`idl/wax.ts`](idl/wax.ts).
 
-The configured program ID is a new local build placeholder and has **not been deployed**. Create a fresh deployment identity and update the Anchor config, program source, and IDL before deployment. Never reuse an earlier address.
+The program is deployed on Solana Devnet at `Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu`. Deployment transaction: [2aGNqsDfRbr52mqbGHZyg7q3uvXhppHYCQnY2YxVH6zJbsgUe2d3ZSU9D4xAkfxEUN4qbHNwUyeMyoVVBDieYfgR](https://explorer.solana.com/tx/2aGNqsDfRbr52mqbGHZyg7q3uvXhppHYCQnY2YxVH6zJbsgUe2d3ZSU9D4xAkfxEUN4qbHNwUyeMyoVVBDieYfgR?cluster=devnet). This is a Devnet deployment, not Mainnet.
 
 | File | Purpose |
 |---|---|

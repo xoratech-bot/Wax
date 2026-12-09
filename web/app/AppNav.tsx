@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Lang } from "./i18n-copy";
 
 const labels = {
-  fr: { nav: "Navigation", app: "Tableau de bord", pool: "Réserve", skip: "Aller au contenu" },
+    fr: { nav: "Navigation", app: "Tableau de bord", pool: "Cagnotte", skip: "Aller au contenu" },
   en: { nav: "Sections", app: "Dashboard", pool: "Pool", skip: "Skip to content" },
 };
 

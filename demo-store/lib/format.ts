@@ -1,8 +1,8 @@
 // Formatting helpers. Prices are integer USD cents.
 
 const nf = {
-  fr: new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD' }),
-  en: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }),
+  fr: new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' }),
+  en: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' }),
 };
 
 export function formatUSD(cents: number, lang: 'fr' | 'en' = 'fr'): string {

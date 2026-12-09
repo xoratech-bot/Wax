@@ -20,7 +20,7 @@ Wax protects purchases from price drops. Product prices and policy values are in
 ### 3. Solana program
 
 - Program name: `wax`; Anchor 0.31.1.
-- The program uses a local build identifier for compilation and tests. The browser program ID stays unset until deployment; never reuse an earlier address.
+- The program is deployed on Solana Devnet at `Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu`; the browser RPC must target Devnet.
 - Pool balances, exposure, claims, and transfers use integer micro-USDC.
 - Policy prices and caps are integer USD cents. Payouts use the USD-cent difference, capped by the policy, converted at 10,000 micro-USDC per cent.
 - Policies require two qualifying lower-price attestations separated by the configured gap and inside the policy window.
@@ -53,7 +53,7 @@ Wax protects purchases from price drops. Product prices and policy values are in
 
 ### 8. Deployment configuration
 
-- Set `NEXT_PUBLIC_PROGRAM_ID` only after a new Wax program has been deployed.
+- Configure `NEXT_PUBLIC_PROGRAM_ID=Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu` and the Devnet RPC for the current deployment.
 - Configure RPC and production API origins separately; never put private keys, passwords, or bearer tokens in browser variables.
 - Deployment addresses and credentials must be provisioned out of band and must not be copied from previous environments.
 
@@ -110,7 +110,7 @@ Wax protège les achats contre les baisses de prix. Les prix et valeurs des poli
 ### 3. Programme Solana
 
 - Nom du programme : `wax` ; Anchor 0.31.1.
-- Le programme utilise un identifiant local pour la compilation et les tests. L'identifiant du programme dans le navigateur reste vide jusqu'au déploiement ; ne réutilisez aucune ancienne adresse.
+- Le programme est déployé sur Solana Devnet à l'adresse `Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu` ; le RPC du navigateur doit cibler Devnet.
 - Les soldes du pool, l'exposition, les réclamations et transferts sont en micro-USDC entiers.
 - Les prix et plafonds sont en cents USD entiers. Le versement correspond à la baisse en cents USD, plafonnée par la police, puis convertie à raison de 10 000 micro-USDC par cent.
 - Une police exige deux attestations admissibles de prix inférieur, séparées par l'intervalle configuré et situées dans la durée de la police.
@@ -143,7 +143,7 @@ Wax protège les achats contre les baisses de prix. Les prix et valeurs des poli
 
 ### 8. Configuration de déploiement
 
-- Ne renseignez `NEXT_PUBLIC_PROGRAM_ID` qu'après le déploiement d'un nouveau programme Wax.
+- Configurez `NEXT_PUBLIC_PROGRAM_ID=Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu` et le RPC Devnet pour le déploiement actuel.
 - Configurez séparément le RPC et l'origine de l'API de production ; ne placez jamais de clés privées, mots de passe ou jetons Bearer dans les variables du navigateur.
 - Les adresses de déploiement et identifiants doivent être provisionnés hors bande ; ne copiez aucune valeur des anciens environnements.
 

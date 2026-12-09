@@ -46,7 +46,7 @@ npx tsc --noEmit && npm test && npm run build
 | `NEXT_PUBLIC_API_URL` | browser | Wax API origin, e.g. `http://127.0.0.1:8787`; use HTTPS in production |
 | `WAX_API_URL` | server only | Optional API origin override for server-side requests |
 | `NEXT_PUBLIC_SOLANA_RPC` | browser | Devnet RPC URL |
-| `NEXT_PUBLIC_PROGRAM_ID` | browser | Set only after the new Wax program is deployed (without it, `/pool` shows its error state) |
+| `NEXT_PUBLIC_PROGRAM_ID` | browser | Wax program deployed on Devnet: `Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu` |
 | `NEXT_PUBLIC_USDC_MINT` | browser | Set only after a new test mint is configured |
 | `NEXT_PUBLIC_POLLAR_API_KEY` | browser | Optional publishable testnet key for the Google/email wallet |
 | `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` | server only | Optional voice support; never expose or commit these values |
@@ -100,7 +100,7 @@ npx tsc --noEmit && npm test && npm run build
 
 ### Variables d'environnement
 
-Les variables sont celles du tableau anglais ci-dessus. `NEXT_PUBLIC_PROGRAM_ID` ne se renseigne qu'après le déploiement du nouveau programme Wax : sans elle, `/pool` affiche son état d'erreur. Ne jamais versionner les clés `ELEVENLABS_*` ni la clé Pollar.
+Les variables sont celles du tableau anglais ci-dessus. Le programme Wax est déployé sur Devnet ; gardez le RPC et l'identifiant configurés sur ce réseau. Ne jamais versionner les clés `ELEVENLABS_*` ni la clé Pollar.
 
 ### Bon à savoir
 

@@ -17,7 +17,7 @@ pub mod state;
 use error::WaxError;
 use state::*;
 
-declare_id!("HxvvDicVXa77tLg4JjRJCrp6fjLwaHCdrqW58QiREbMq");
+declare_id!("Hqz7VhfujcK97uDEcspPab7TDUXMYLmsv68PLwkRTauu");
 
 pub const POOL_SEED: &[u8] = b"pool";
 pub const VAULT_SEED: &[u8] = b"vault";

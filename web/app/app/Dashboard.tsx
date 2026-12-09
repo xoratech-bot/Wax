@@ -20,7 +20,7 @@ import WalletBox from "./WalletBox";
 import WalletButton from "./WalletButton";
 import { useExtensionHandoff } from "./useExtensionHandoff";
 
-const LANGS: Lang[] = ["fr", "en"];
+const LANGS: Lang[] = ["en", "fr"];
 const AskWax = dynamic(() => import("./AskWax"), { ssr: false });
 
 // Shown before sign-in, and while there's nothing protected yet: a $500 item
