@@ -12,6 +12,7 @@ const font = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return {
+    metadataBase: new URL(process.env.PUBLIC_ORIGIN ?? 'http://localhost:3001'),
     title: `Wax · ${copy[lang].storeName}`,
     description:
       lang === 'fr'
